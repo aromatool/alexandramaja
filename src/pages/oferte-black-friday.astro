@@ -26,29 +26,103 @@ const img = (slug: string) => `/images/cyber-monday/${slug}/image.png`;
 
 const offers: Offer[] = [
   // Single Offers
-  { id: 'cozy-chai', name: 'Cozy Chai', size: '10 ml', cod: '46676D', price: '217 lei', tier: 'singles', image: img('cozy-chai'), description: `<p class="bf-desc-tag">Aromă caldă de scorțișoară și mirodenii, pentru atmosfera de sezon rece</p>
+  { id: 'cozy-chai', name: 'Cozy Chai', size: '10 ml', cod: '46676D', price: '217 lei', tier: 'singles', image: img('cozy-chai'), description: `<p class="bf-desc-tag">Blend delicios din colecția Simplified by Jacob + Kait, cu o aromă caldă, dulce-condimentată, care amintește de ceaiul chai, turta dulce și serile de iarnă petrecute acasă</p>
+<p>O combinație aromată de scorțișoară și mirodenii, perfectă pentru a crea o atmosferă primitoare și confortabilă.</p>
+<p><strong>La ce îl poți folosi?</strong></p>
+<ul>
+<li>În difuzor, pentru o atmosferă caldă și festivă.</li>
+<li>Pentru a parfuma natural casa în perioada sărbătorilor.</li>
+<li>Pentru momente de relaxare și confort emoțional.</li>
+<li>Pentru a crea o atmosferă cozy în serile friguroase.</li>
+<li>Pentru parfumarea ornamentelor și decorațiunilor de Crăciun, pe materiale compatibile.</li>
+<li>În combinație cu Orange sau Vanilla, pentru o aromă dulce, absolut irezistibilă.</li>
+</ul>
 <p><strong>Conține:</strong> Ulei esențial Cozy Chai – 10 ml.</p>` },
-  { id: 'melrose', name: 'Melrose Wellness', size: '5 ml', cod: '34890D', price: '70 lei', tier: 'singles', image: img('melrose'), description: `<p class="bf-desc-tag">Blend clasic, parte din trusa de bază Young Living</p>
+  { id: 'melrose', name: 'Melrose Wellness', size: '5 ml', cod: '34890D', price: '70 lei', tier: 'singles', image: img('melrose'), description: `<p class="bf-desc-tag">Combinație de 4 uleiuri esențiale, apreciată pentru proprietățile purificatoare, antimicrobiene și antifungice observate în principal în studii de laborator</p>
+<p><strong>Ce conține?</strong></p>
+<ul>
+<li><strong>Tea Tree (arbore de ceai):</strong> cunoscut pentru proprietățile antifungice și antibacteriene.</li>
+<li><strong>Niaouli:</strong> apreciat pentru efectele purificatoare și pentru îngrijirea pielii.</li>
+<li><strong>Rozmarin:</strong> cu proprietăți antioxidante și antimicrobiene.</li>
+<li><strong>Cuișoare:</strong> bogate în eugenol, compus studiat pentru activitatea antimicrobiană.</li>
+</ul>
+<p><strong>Pentru ce îl folosim:</strong> otite, dureri auriculare, infecții fungice, micoza unghiei, veruci, candida, îngrijirea scalpului, psoriazis, dermatite.</p>
 <p><strong>Conține:</strong> Ulei esențial Melrose Wellness – 5 ml.</p>` },
   { id: 'rutavala', name: 'RutaVaLa', size: '5 ml', cod: '33389D', price: '216 lei', tier: 'singles', image: img('rutavala'), description: `<p class="bf-desc-tag">Blend liniștitor, ideal pentru rutina de seară</p>
 <p><strong>Conține:</strong> Ulei esențial RutaVaLa – 5 ml.</p>` },
   { id: 'dragon-time', name: 'Dragon Time', size: '15 ml', cod: '33292D', price: '312 lei', tier: 'singles', image: img('dragon-time'), description: `<p class="bf-desc-tag">Blend dedicat confortului feminin lunar</p>
 <p><strong>Conține:</strong> Ulei esențial Dragon Time – 15 ml.</p>` },
-  { id: 'di-gize', name: 'Di-Gize', size: '15 ml', cod: '32060D', price: '216 lei', tier: 'singles', image: img('di-gize'), description: `<p class="bf-desc-tag">Blend clasic pentru masaj abdominal și confort digestiv</p>
+  { id: 'di-gize', name: 'Di-Gize', size: '15 ml', cod: '32060D', price: '216 lei', tier: 'singles', image: img('di-gize'), description: `<p class="bf-desc-tag">Amestec de 8 uleiuri esențiale, cu o aromă intensă, condimentată, apreciat pentru susținerea confortului abdominal</p>
+<p><strong>Ce conține?</strong></p>
+<ul>
+<li><strong>Tarhon:</strong> utilizat tradițional pentru disconfort digestiv și crampe.</li>
+<li><strong>Ghimbir:</strong> cunoscut pentru efectele sale asupra grețurilor.</li>
+<li><strong>Mentă:</strong> apreciată pentru efectul răcoritor și confortul digestiv.</li>
+<li><strong>Ienupăr:</strong> folosit tradițional în aromaterapie.</li>
+<li><strong>Fenicul:</strong> utilizat tradițional pentru balonare și gaze intestinale.</li>
+<li><strong>Anason:</strong> apreciat pentru proprietățile carminative.</li>
+<li><strong>Lemongrass:</strong> aromă proaspătă și proprietăți antimicrobiene observate în laborator.</li>
+<li><strong>Patchouli:</strong> utilizat tradițional pentru efectul calmant.</li>
+</ul>
+<p><strong>Pentru ce este folosit în aromaterapie?</strong> balonare și gaze intestinale, indigestie și senzație de prea plin după masă, crampe și disconfort abdominal, greață și rău de mișcare, disconfort asociat tranzitului intestinal, sindrom de colon iritabil, constipație/diaree.</p>
 <p><strong>Conține:</strong> Ulei esențial Di-Gize – 15 ml.</p>` },
   { id: 'shutran-mens-wash', name: "Shutran 3 in 1 Men's Wash", size: '236 ml', cod: '28805D', price: '195 lei', tier: 'singles', image: img('shutran-mens-wash'), description: `<p class="bf-desc-tag">Gel de duș și păr pentru bărbați, cu aromă Shutran</p>
 <p><strong>Conține:</strong> Shutran 3 in 1 Men's Wash – 236 ml.</p>` },
-  { id: 'golden-turmeric', name: 'Golden Turmeric', size: '39 g', cod: '37801D', price: '231 lei', tier: 'singles', image: img('golden-turmeric'), description: `<p class="bf-desc-tag">Amestec auriu de turmeric, pentru rutina zilnică</p>
+  { id: 'golden-turmeric', name: 'Golden Turmeric', size: '39 g', cod: '37801D', price: '231 lei', tier: 'singles', image: img('golden-turmeric'), description: `<p class="bf-desc-tag">Amestecul auriu pentru articulații, digestie și protecție antioxidantă</p>
+<p>Supliment alimentar pe bază de turmeric, o plantă apreciată de mii de ani în medicina tradițională.</p>
+<p><strong>Pentru ce este apreciat turmericul?</strong></p>
+<ul>
+<li><strong>Inflamație:</strong> curcumina, principalul compus activ din turmeric, este studiată pentru proprietățile sale antiinflamatoare.</li>
+<li><strong>Articulații:</strong> poate contribui la ameliorarea durerii și rigidității în osteoartrită, potrivit unor studii clinice.</li>
+<li><strong>Digestie:</strong> utilizat tradițional pentru digestia lentă, senzația de prea plin și balonare.</li>
+<li><strong>Protecție antioxidantă și anticancerigenă:</strong> curcuminoidele contribuie la neutralizarea radicalilor liberi.</li>
+<li><strong>Recuperare musculară:</strong> cercetat pentru posibile efecte asupra disconfortului muscular după efort.</li>
+<li><strong>Sănătate metabolică:</strong> studiat pentru posibile efecte asupra glicemiei și profilului lipidic.</li>
+</ul>
 <p><strong>Conține:</strong> Golden Turmeric – 39 g.</p>` },
-  { id: 'manuka', name: 'Manuka', size: '5 ml', cod: '53453D', price: '216 lei', tier: 'singles', image: img('manuka'), description: `<p class="bf-desc-tag">Ulei esențial rar, din Noua Zeelandă</p>
+  { id: 'manuka', name: 'Manuka', size: '5 ml', cod: '53453D', price: '216 lei', tier: 'singles', image: img('manuka'), description: `<p class="bf-desc-tag">Ulei esențial rar, din Noua Zeelandă, apreciat pentru proprietățile sale purificatoare</p>
+<p>Extras din planta Leptospermum scoparium, Manuka este înrudită cu Tea Tree și este cunoscută pentru compușii săi aromatici, cu activitate antimicrobiană și antifungică observată în studii de laborator.</p>
+<p><strong>Pentru ce îl putem folosi?</strong></p>
+<ul>
+<li>Îngrijirea pielii cu imperfecțiuni – în special a tenului predispus la coșuri.</li>
+<li>Îngrijirea pielii și unghiilor – ingredient interesant în rutinele de igienă a zonelor predispuse la micoze.</li>
+<li>Îngrijirea scalpului – pentru masaj și îngrijirea pielii capului.</li>
+<li>Piele iritată – în formule cosmetice diluate, dacă este bine tolerat.</li>
+<li>Îngrijirea picioarelor – în uleiuri de masaj pentru prospețime și confort.</li>
+<li>Masaj corporal – pentru relaxare și îngrijirea pielii.</li>
+<li>Difuzare – pentru o atmosferă plăcută, cu note ierboase, calde și ușor dulci.</li>
+</ul>
 <p><strong>Conține:</strong> Ulei esențial Manuka – 5 ml.</p>` },
   { id: 'immupower', name: 'ImmuPower', size: '15 ml', cod: '33301D', price: '348 lei', tier: 'singles', image: img('immupower'), description: `<p class="bf-desc-tag">Blend puternic, unul dintre cele mai apreciate de comunitatea YL</p>
 <p><strong>Conține:</strong> Ulei esențial ImmuPower – 15 ml.</p>` },
   { id: 'animal-scents-pet-fresh', name: 'Animal Scents Pet Fresh', size: '15 ml', cod: '34884D', price: '148 lei', tier: 'singles', image: img('animal-scents-pet-fresh'), description: `<p class="bf-desc-tag">Blend pentru prospețimea blănii animalelor de companie</p>
 <p><strong>Conține:</strong> Animal Scents Pet Fresh – 15 ml.</p>` },
-  { id: 'blm-capsules', name: 'BLM Capsules', size: '90 capsule', cod: '323408D', price: '219 lei', tier: 'singles', image: img('blm-capsules'), description: `<p class="bf-desc-tag">Supliment pentru confortul articulațiilor</p>
+  { id: 'blm-capsules', name: 'BLM Capsules', size: '90 capsule', cod: '323408D', price: '219 lei', tier: 'singles', image: img('blm-capsules'), description: `<p class="bf-desc-tag">Formulă creată pentru susținerea mobilității, flexibilității și confortului articular</p>
+<p><strong>Ce conține?</strong></p>
+<ul>
+<li><strong>Boswellia:</strong> plantă bogată în acizi boswellici, studiați pentru proprietățile antiinflamatoare.</li>
+<li><strong>Licorice (lemn-dulce):</strong> utilizat tradițional pentru proprietățile calmante și antiinflamatoare.</li>
+<li><strong>MSM (metilsulfonilmetan):</strong> compus cu sulf, studiat pentru susținerea confortului articular.</li>
+</ul>
+<p><strong>Pentru ce poate fi util?</strong></p>
+<ul>
+<li>Dureri articulare – ingredientele sunt studiate pentru posibila ameliorare a disconfortului.</li>
+<li>Rigiditate articulară – pentru susținerea flexibilității și mobilității.</li>
+<li>Artroză și osteoartrită – boswellia și MSM au fost investigate pentru ameliorarea unor simptome.</li>
+<li>Disconfort la nivelul genunchilor, șoldurilor și spatelui.</li>
+<li>Mobilitate redusă – pentru susținerea confortului în mișcare.</li>
+<li>Persoane active și sportivi – pentru susținerea confortului articular după solicitare fizică.</li>
+</ul>
 <p><strong>Conține:</strong> BLM Capsules – 90 capsule.</p>` },
-  { id: 'ningxia-nitro', name: 'NingXia Nitro', size: '14 pliculețe', cod: '306408D', price: '211 lei', tier: 'singles', image: img('ningxia-nitro'), description: `<p class="bf-desc-tag">Doză concentrată de energie, în pliculețe individuale</p>
+  { id: 'ningxia-nitro', name: 'NingXia Nitro', size: '14 pliculețe', cod: '306408D', price: '211 lei', tier: 'singles', image: img('ningxia-nitro'), description: `<p class="bf-desc-tag">Supliment lichid creat pentru momentele în care ai nevoie de un plus de energie și de susținerea performanței mentale</p>
+<p><strong>Ce conține?</strong></p>
+<ul>
+<li><strong>Extract de ceai verde:</strong> sursă de cofeină și polifenoli cu proprietăți antioxidante.</li>
+<li><strong>Extract de boabe de cafea verde:</strong> conține cofeină și compuși vegetali antioxidanți.</li>
+<li><strong>Extracte din fructe:</strong> completează formula cu fitonutrienți.</li>
+<li><strong>Vitamine din complexul B:</strong> contribuie la metabolismul energetic normal și la reducerea oboselii.</li>
+</ul>
+<p><strong>Pentru ce poate fi util?</strong> oboseală și lipsă de energie, concentrare și atenție, productivitate în zilele solicitante, înainte de activitate fizică, somnolență în timpul zilei, efort intelectual (studiu, examene, muncă intensă).</p>
 <p><strong>Conține:</strong> NingXia Nitro – 14 pliculețe.</p>` },
   { id: 'animal-scents-pet-renew', name: 'Animal Scents Pet Renew', size: '15 ml', cod: '34908D', price: '121 lei', tier: 'singles', image: img('animal-scents-pet-renew'), description: `<p class="bf-desc-tag">Blend pentru îngrijirea animalelor de companie</p>
 <p><strong>Conține:</strong> Animal Scents Pet Renew – 15 ml.</p>` },
@@ -71,19 +145,77 @@ const offers: Offer[] = [
 
   // 1+1 Gratis
   { id: 'bogo-tranquil-moments', name: 'Tranquil Moments', cod: '53505', price: '234 lei', tier: 'bogo', note: 'Tranquil Roll-on 10 ml + GRATUIT Mastrante 5 ml', image: img('bogo-tranquil-moments'), description: `<p><strong>Conține:</strong> Tranquil Roll-on 10 ml + GRATUIT Mastrante 5 ml.</p>` },
-  { id: 'bogo-brighten-your-day', name: 'Brighten Your Day', cod: '53502', price: '160 lei', tier: 'bogo', note: 'Joy 5 ml + GRATUIT Lime 15 ml', image: img('bogo-brighten-your-day'), description: `<p><strong>Conține:</strong> Joy 5 ml + GRATUIT Lime 15 ml.</p>` },
+  { id: 'bogo-brighten-your-day', name: 'Brighten Your Day', cod: '53502', price: '160 lei', tier: 'bogo', note: 'Joy 5 ml + GRATUIT Lime 15 ml', image: img('bogo-brighten-your-day'), description: `<p class="bf-desc-tag">Două uleiuri care aduc bucuria într-o sticluță — cumperi Joy 5 ml și primești CADOU Lime 15 ml</p>
+<p><strong>JOY</strong> – blendul bucuriei și al iubirii. Un parfum floral, dulce și romantic, care combină note de trandafir, iasomie, ylang-ylang, bergamotă, lămâie, mandarină, mușcată, palmarosa și coriandru.</p>
+<p><strong>Pentru ce îl poți folosi?</strong></p>
+<ul>
+<li>Pentru o atmosferă veselă și optimistă.</li>
+<li>Ca parfum natural, aplicat diluat pe încheieturi și decolteu.</li>
+<li>Pentru momente de relaxare și răsfăț.</li>
+<li>În difuzor, pentru o atmosferă caldă și romantică.</li>
+<li>În ritualurile de îngrijire personală.</li>
+</ul>
+<p><strong>LIME</strong> – prospețime, energie și bună dispoziție! Un ulei esențial cu aromă citrică, revigorantă, care aduce instantaneu o senzație de prospețime.</p>
+<p><strong>Pentru ce îl poți folosi?</strong></p>
+<ul>
+<li>În difuzor, pentru o atmosferă proaspătă și energizantă.</li>
+<li>Pentru neutralizarea mirosurilor neplăcute din încăperi.</li>
+<li>În soluțiile naturale de curățenie.</li>
+<li>Pentru împrospătarea aerului din casă.</li>
+<li>În combinație cu alte uleiuri citrice sau florale, pentru parfumuri naturale.</li>
+</ul>
+<p><strong>Conține:</strong> Joy 5 ml + GRATUIT Lime 15 ml.</p>` },
   { id: 'bogo-signature-scent', name: 'Signature Scent', cod: '53506', price: '584 lei', tier: 'bogo', note: 'Shutran 15 ml + GRATUIT Mister 15 ml', image: img('bogo-signature-scent'), description: `<p><strong>Conține:</strong> Shutran 15 ml + GRATUIT Mister 15 ml.</p>` },
   { id: 'bogo-little-comforts', name: 'Little Comforts', cod: '53508', price: '153 lei', tier: 'bogo', note: 'Seedlings Diaper Cream + GRATUIT Seedlings Calm 5 ml', image: img('bogo-little-comforts'), description: `<p><strong>Conține:</strong> Seedlings Diaper Cream + GRATUIT Seedlings Calm 5 ml.</p>` },
   { id: 'bogo-kids-everyday-duo', name: "Kids' Everyday Duo", cod: '53495', price: '244 lei', tier: 'bogo', note: 'KidScents KidCare 5 ml + GRATUIT KidScents Refresh 5 ml', image: img('bogo-kids-everyday-duo'), description: `<p><strong>Conține:</strong> KidScents KidCare 5 ml + GRATUIT KidScents Refresh 5 ml.</p>` },
   { id: 'bogo-purpose-potential', name: 'Purpose & Potential', cod: '53498', price: '305 lei', tier: 'bogo', note: 'Magnify Your Purpose 5 ml + GRATUIT Highest Potential 5 ml', image: img('bogo-purpose-potential'), description: `<p><strong>Conține:</strong> Magnify Your Purpose 5 ml + GRATUIT Highest Potential 5 ml.</p>` },
   { id: 'bogo-little-everyday-essentials', name: 'Little Everyday Essentials', cod: '53501', price: '292 lei', tier: 'bogo', note: 'KidScents KidPower 15 ml + GRATUIT KidScents TummyGize 5 ml', image: img('bogo-little-everyday-essentials'), description: `<p><strong>Conține:</strong> KidScents KidPower 15 ml + GRATUIT KidScents TummyGize 5 ml.</p>` },
   { id: 'bogo-baby-wipe-trio', name: 'Baby Wipe Trio', cod: '53503', price: '176 lei', tier: 'bogo', note: '2× Baby Wipes Seedlings + GRATUIT Baby Wipes Seedlings', image: img('bogo-baby-wipe-trio'), description: `<p><strong>Conține:</strong> 2× pachete Baby Wipes Seedlings + GRATUIT un pachet Baby Wipes Seedlings.</p>` },
-  { id: 'bogo-grapefruit-glow', name: 'Grapefruit Glow', cod: '53555', price: '250 lei', tier: 'bogo', note: 'Cel-Lite Magic Massage Oil 236 ml + GRATUIT Grapefruit 15 ml', image: img('bogo-grapefruit-glow'), description: `<p><strong>Conține:</strong> Cel-Lite Magic Massage Oil 236 ml + GRATUIT Grapefruit 15 ml.</p>` },
+  { id: 'bogo-grapefruit-glow', name: 'Grapefruit Glow', cod: '53555', price: '250 lei', tier: 'bogo', note: 'Cel-Lite Magic Massage Oil 236 ml + GRATUIT Grapefruit 15 ml', image: img('bogo-grapefruit-glow'), description: `<p class="bf-desc-tag">Combinația perfectă pentru masaj anticelulitic și o piele mai fermă</p>
+<p>Unul dintre cele mai îndrăgite produse Young Living pentru îngrijirea corporală este Cel-Lite Magic, un ulei de masaj anticelulitic cu numeroase mărturii entuziaste.</p>
+<p><strong>CEL-LITE MAGIC – 236 ml</strong></p>
+<p>O combinație de uleiuri vegetale și esențiale, inclusiv grapefruit, creată special pentru masajul zonelor predispuse la celulită.</p>
+<ul>
+<li>Susține aspectul neted și catifelat al pielii.</li>
+<li>Ideal pentru masajul coapselor, feselor și abdomenului.</li>
+<li>Masajul poate stimula circulația locală și poate diminua aspectul de piele cu denivelări.</li>
+<li>Hrănește pielea și îi îmbunătățește aspectul și suplețea.</li>
+</ul>
+<p><strong>GRAPEFRUIT 15 ml – CADOU!</strong></p>
+<p>Un ulei esențial minunat, cu aromă proaspătă și revigorantă.</p>
+<ul>
+<li>Îl poți adăuga în uleiul de masaj Cel-Lite Magic.</li>
+<li>Îl poți folosi în difuzor pentru o atmosferă energizantă sau 2 picături într-un pahar cu apă pentru eliminarea retenției de apă.</li>
+<li>Este excelent în ritualurile de îngrijire corporală.</li>
+</ul>
+<p><strong>Conține:</strong> Cel-Lite Magic Massage Oil 236 ml + GRATUIT Grapefruit 15 ml.</p>` },
   { id: 'bogo-massage-moment', name: 'Massage Moment', cod: '53509', price: '276 lei', tier: 'bogo', note: 'Sensation 5 ml + GRATUIT V-6 236 ml', image: img('bogo-massage-moment'), description: `<p><strong>Conține:</strong> Sensation 5 ml + GRATUIT V-6 Enhanced Vegetable Oil Complex 236 ml.</p>` },
   { id: 'bogo-owl-puppy-pair', name: 'Owl & Puppy Pair', cod: '53512', price: '461 lei', tier: 'bogo', note: 'Difuzor Bufniță + GRATUIT difuzor Cățeluș', image: img('bogo-owl-puppy-pair'), description: `<p><strong>Conține:</strong> Difuzor Feather the Owl + GRATUIT difuzor Sprout the Puppy.</p>` },
 
   // Bundle-uri cu reducere
-  { id: 'bundle-everyday-classics', name: 'Everyday Classics', cod: '53516', price: '159 lei', tier: 'bundle', note: '-40% · Lavender 5 ml + Peppermint 5 ml + Lemon 5 ml', image: img('bundle-everyday-classics'), description: `<p><strong>Conține:</strong> Lavender 5 ml + Peppermint 5 ml + Lemon 5 ml.</p>` },
+  { id: 'bundle-everyday-classics', name: 'Everyday Classics', cod: '53516', price: '159 lei', tier: 'bundle', note: '-40% · Lavender 5 ml + Peppermint 5 ml + Lemon 5 ml', image: img('bundle-everyday-classics'), description: `<p class="bf-desc-tag">Trio-ul preferat pentru sezonul alergiilor respiratorii — Lavandă + Mentă + Lămâie, cu peste 30 de utilizări în viața de zi cu zi</p>
+<ul>
+<li><strong>Lavandă:</strong> calmează, favorizează relaxarea, contribuie la o stare de liniște, susține rutina de somn și îngrijește pielea sensibilă.</li>
+<li><strong>Peppermint (Mentă):</strong> revigorează, îmbunătățește senzația de prospețime, favorizează concentrarea și, aplicată diluat, poate ajuta la ameliorarea durerilor de cap tensionale.</li>
+<li><strong>Lemon (Lămâie):</strong> energizează prin aroma sa proaspătă, împrospătează aerul și este excelentă pentru curățenia naturală.</li>
+</ul>
+<p><strong>La ce le putem folosi?</strong></p>
+<ul>
+<li>Aromaterapie în sezonul alergiilor respiratorii</li>
+<li>Dureri de cap tensionale</li>
+<li>Relaxare și somn odihnitor</li>
+<li>Stres, agitație și tensiune nervoasă</li>
+<li>Energizare și concentrare</li>
+<li>Împrospătarea aerului și a respirației percepute</li>
+<li>Masaj pentru mușchi obosiți</li>
+<li>Îngrijirea pielii după expunerea la soare</li>
+<li>Îngrijirea pielii după înțepături de insecte</li>
+<li>Parfumuri naturale</li>
+<li>Curățenie și eliminarea mirosurilor neplăcute</li>
+<li>Îndepărtarea reziduurilor lipicioase</li>
+<li>Difuzare pentru o atmosferă plăcută în casă</li>
+</ul>
+<p><strong>Conține:</strong> Lavender 5 ml + Peppermint 5 ml + Lemon 5 ml.</p>` },
   { id: 'bundle-herbal-kitchen', name: 'Herbal Kitchen', cod: '53520', price: '196 lei', tier: 'bundle', note: '-40% · Marjoram Plus 5 ml + Dill Plus 5 ml + Sage Plus 5 ml', image: img('bundle-herbal-kitchen'), description: `<p><strong>Conține:</strong> Marjoram Plus 5 ml + Dill Plus 5 ml + Sage Plus 5 ml.</p>` },
   { id: 'bundle-bloom-blend', name: 'Bloom & Blend', cod: '53646', price: '241 lei', tier: 'bundle', note: '-30% · Patchouli 5 ml + Bloom by YL 5 ml + GRATUIT suport roll-on & spray', image: img('bundle-bloom-blend'), description: `<p><strong>Conține:</strong> Patchouli 5 ml + Bloom by YL 5 ml + GRATUIT suport YL Roll & Spray Bottle 10 ml.</p>` },
 
