@@ -129,6 +129,13 @@ const steps = [
     </div>
   </section>
 
+  <!-- ===== Banner sezonier — șterge-l când se încheie sărbătorile ===== -->
+  <section class="atl-seasonal-banner">
+    <div class="container-narrow mx-auto">
+      <a href="/cutie-craciun">Compune-ți cutia de Crăciun →</a>
+    </div>
+  </section>
+
   <BotanicalDivider />
 
   <!-- ================ DE LA PLANTĂ LA PRODUS ================ -->
@@ -391,6 +398,24 @@ const steps = [
 </BaseLayout>
 
 <style>
+  /* Banner sezonier spre /cutie-craciun — vezi nota din markup. */
+  .atl-seasonal-banner {
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .atl-seasonal-banner a {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--accent-sage-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-sage);
+  }
+  .atl-seasonal-banner a:hover {
+    color: var(--accent-terracotta-deep);
+    border-color: var(--accent-terracotta-deep);
+  }
+
   /* Textură discretă „in / hârtie" — foarte subtilă, doar cât să se simtă. */
   .tactile-linen {
     background-image:
