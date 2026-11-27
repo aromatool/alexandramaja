@@ -17,7 +17,7 @@ export default config({
   ui: {
     brand: { name: 'Alexandra Maja' },
     navigation: {
-      Conținut: ['biblioteca', 'atelier', 'vorbeDeLeac'],
+      Conținut: ['biblioteca', 'atelier', 'vorbeDeLeac', 'oferteYoungLiving'],
       Pagini: ['home', 'despre', 'atelierPage', 'announcement', 'cartePage', 'vorbeDeLeacPage'],
     },
   },
@@ -589,6 +589,67 @@ export default config({
         recap: fields.markdoc({
           label: 'Rezumat (ce s-a întâmplat, pentru ediția trecută)',
           description: 'Textul lung de pe pagina ediției — cum a fost, ce s-a discutat.',
+        }),
+      },
+    }),
+    // --- Oferte Young Living — pagina permanentă (/oferte-young-living) ---
+    // Spre deosebire de Black Friday/Cyber Monday (campanii scurte, hardcodate
+    // în pagină), aici Alexandra adaugă/scoate produse singură, lună de lună.
+    oferteYoungLiving: collection({
+      label: 'Oferte Young Living (produsele lunii)',
+      slugField: 'title',
+      path: 'src/content/oferte-young-living/*',
+      format: { contentField: 'detalii' },
+      entryLayout: 'content',
+      columns: ['title', 'price', 'produsulLunii'],
+      schema: {
+        title: fields.slug({
+          name: { label: 'Nume produs' },
+          slug: {
+            label: 'Adresă (slug)',
+            description: 'Se generează din nume.',
+          },
+        }),
+        cod: fields.text({
+          label: 'Cod produs (SKU)',
+          description: 'Ca să apară corect în comenzi și în Sheet.',
+          validation: { isRequired: true },
+        }),
+        price: fields.text({
+          label: 'Preț',
+          validation: { isRequired: true },
+        }),
+        priceOriginal: fields.text({
+          label: 'Preț întreg, înainte de reducere (opțional)',
+          description: 'Completează-l DOAR când e o reducere reală — apare tăiat, înaintea prețului de mai sus.',
+        }),
+        note: fields.text({
+          label: 'Notă scurtă (opțional)',
+          description: 'Un rând sub nume — conținut, mărime sau orice vrei să scoți în evidență.',
+          multiline: true,
+        }),
+        image: fields.image({
+          label: 'Fotografie',
+          directory: 'public/images/oferte-young-living',
+          publicPath: '/images/oferte-young-living/',
+        }),
+        produsulLunii: fields.checkbox({
+          label: 'Produsul lunii',
+          description: 'Bifat = apare evidențiat, în secțiunea „Produsul lunii" de sus.',
+          defaultValue: false,
+        }),
+        order: fields.integer({
+          label: 'Ordine (opțional)',
+          description: 'Numerele mai mici apar primele. Gol = la urmă, alfabetic.',
+        }),
+        draft: fields.checkbox({
+          label: 'Ciornă',
+          description: 'Bifat = nu apare pe pagină.',
+          defaultValue: false,
+        }),
+        detalii: fields.markdoc({
+          label: 'Detalii (opțional)',
+          description: 'Descriere mai lungă, dacă vrei — nu e obligatorie.',
         }),
       },
     }),

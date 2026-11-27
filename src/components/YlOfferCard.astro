@@ -1,0 +1,93 @@
+---
+// Un card de ofertă pentru /oferte-young-living — folosit atât pentru
+// „Produsul lunii" cât și pentru „Ofertele curente", ca să nu existe două
+// variante de markup pentru același lucru.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  offer: CollectionEntry<'oferteYoungLiving'>;
+  featured?: boolean;
+}
+
+const { offer, featured = false } = Astro.props;
+const d = offer.data;
+---
+
+<article class:list={['yl-card', { 'yl-card-featured': featured }]}>
+  <figure class="yl-media">
+    {d.image ? (
+      <img src={d.image} alt={d.title} loading="lazy" decoding="async" />
+    ) : (
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M20 33 V16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M20 18 c0-3.6 2-6.4 5-7.4 -0.3 3.6-2 6.4-5 7.4Z" fill="currentColor" fill-opacity="0.2" />
+        <path d="M20 18 c0-3.6 -2-6.4 -5-7.4 0.3 3.6 2 6.4 5 7.4Z" fill="currentColor" fill-opacity="0.2" />
+      </svg>
+    )}
+  </figure>
+  <div class="yl-text">
+    <h3 class="yl-name">{d.title}</h3>
+    {d.note && <p class="yl-note">{d.note}</p>}
+    <div class="yl-price">
+      {d.priceOriginal && <span class="price-tag price-tag-old">{d.priceOriginal}</span>}
+      <span class="price-tag">{d.price}</span>
+    </div>
+    <button type="button" class="bag-add" data-bfbag-add data-id={offer.id} data-name={d.title} data-cod={d.cod} data-price={d.price}>
+      Adaugă în listă
+    </button>
+  </div>
+</article>
+
+<style>
+  .yl-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .yl-card-featured {
+    border-color: var(--accent-sage);
+  }
+
+  .yl-media {
+    position: relative;
+    aspect-ratio: 1;
+    background-color: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .yl-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .yl-text {
+    padding: 1rem 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .yl-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text-main);
+    margin: 0;
+  }
+  .yl-note {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .yl-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+</style>

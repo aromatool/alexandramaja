@@ -135,4 +135,24 @@ const vorbeDeLeac = defineCollection({
   }),
 });
 
-export const collections = { biblioteca, atelier, vorbeDeLeac };
+// Oferte Young Living — pagina permanentă (/oferte-young-living) cu produsul
+// lunii și ofertele curente de la Young Living. Spre deosebire de Black
+// Friday/Cyber Monday (hardcodate în pagină, campanii scurte), aici Alexandra
+// adaugă/scoate produse singură din Keystatic, lună de lună.
+const oferteYoungLiving = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdoc}', base: './src/content/oferte-young-living' }),
+  schema: z.object({
+    title: z.string(),
+    cod: z.string(),
+    price: z.string(),
+    priceOriginal: z.string().optional().nullable(),
+    note: z.string().optional().nullable(),
+    image: z.string().optional().nullable(),
+    // Bifat = apare evidențiat, în secțiunea „Produsul lunii".
+    produsulLunii: z.boolean().optional().default(false),
+    order: z.number().optional().nullable(),
+    draft: z.boolean().optional().default(false),
+  }),
+});
+
+export const collections = { biblioteca, atelier, vorbeDeLeac, oferteYoungLiving };
