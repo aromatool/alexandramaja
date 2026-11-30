@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BotanicalDivider from '../components/BotanicalDivider.astro';
 import BlackFridayBag from '../components/BlackFridayBag.astro';
 import YlOfferCard from '../components/YlOfferCard.astro';
+import PvPromoSection from '../components/PvPromoSection.astro';
 import { getCollection } from 'astro:content';
 
 const all = (await getCollection('oferteYoungLiving')).filter((o) => !o.data.draft);
@@ -33,6 +34,10 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
       </p>
     </div>
   </section>
+
+  <PvPromoSection />
+
+  <BotanicalDivider />
 
   {
     produsulLunii.length > 0 && (

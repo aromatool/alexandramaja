@@ -1,0 +1,92 @@
+luna: Decembrie 2026
+titlu: Descoperă noi orizonturi
+introducere: >-
+  Sfârșitul anului aduce oportunitatea de a lua o pauză pentru a reflecta și a
+  întâmpina posibilități noi. Selecția PV din această lună te invită să
+  găsești claritate, să îmbrățișezi pozitivitatea și să pășești în anul ce
+  urmează cu obiective înnoite.
+imagineGrup: /images/promotia-pv/grup-cadouri.jpg
+transportGratuitPV: 400
+praguri:
+  - pv: 450
+    valoare: "283,24 €"
+  - pv: 350
+    valoare: "139,82 €"
+  - pv: 250
+    valoare: "92,99 €"
+  - pv: 190
+    valoare: "49,45 €"
+  - pv: 120
+    valoare: "24,33 €"
+cadouri:
+  - nume: Aroma Siez
+    marime: 5 ml
+    descriere: >-
+      Un blend creat de Gary Young, parte din celebra tehnică de masaj
+      Raindrop Technique, cu busuioc, măghiran, lavandă, mentă și chiparos.
+      Ideal pentru tensiune musculară și contracturi, disconfort la spate și
+      zona cervicală, febră musculară după efort, picioare grele și obosite
+      sau un masaj relaxant înainte de culcare. Se folosește diluat — 5–10
+      picături în 10 ml ulei vegetal V-6 — masând local zonele tensionate; se
+      combină frumos cu Copaiba, PanAway sau Deep Relief.
+    imagine: /images/promotia-pv/aroma-siez.png
+    pvProrit: 120
+    exclusivLoialitate: true
+  - nume: Valor Bar Soap
+    marime: 100 g
+    descriere: >-
+      Săpun solid care curăță delicat pielea, o lasă catifelată și plăcut
+      parfumată, transformând dușul într-un ritual de aromaterapie. Aroma sa
+      lemnoasă și florală, inspirată din amestecul emblematic Valor®, inspiră
+      curaj, încredere și echilibru emoțional. Conține uleiuri esențiale de
+      molid negru, tămâie, Blue Tansy, geranium și lemn de camfor, alături de
+      ulei de măsline, jojoba, goji, ovăz și aloe vera — fără parabeni,
+      sulfați sau parfumuri sintetice.
+    imagine: /images/promotia-pv/valor-bar-soap.png
+    pvProrit: 190
+    exclusivLoialitate: false
+  - nume: Into the Future
+    marime: 5 ml
+    descriere: >-
+      Un blend creat pentru echilibru emoțional, încredere în sine și
+      deschidere către noi oportunități, cu salvie tămâioasă, ylang-ylang,
+      brad alb, molid albastru de Idaho, iasomie, ienupăr, tămâie, portocală,
+      cedru, lotus alb și ulei de migdale dulci. Recomandat când simțim teamă
+      de schimbare, blocaje emoționale sau avem nevoie de motivație și curaj —
+      la începutul unui proiect sau al unui nou capitol de viață. Se folosește
+      prin inhalare, difuzare sau aplicare diluată pe încheieturi și în zona
+      inimii, în timpul meditației sau al stabilirii intențiilor pentru anul
+      care vine.
+    imagine: /images/promotia-pv/into-the-future.png
+    pvProrit: 250
+    exclusivLoialitate: false
+  - nume: Digest & Cleanse
+    marime: 30 de comprimate
+    descriere: >-
+      Supliment pe bază de uleiuri esențiale de mentă, chimen, lămâie,
+      ghimbir, fenicul și anason, alături de ulei de cocos, conceput pentru
+      susținerea confortului digestiv — mai ales după mese copioase sau în
+      perioadele cu alimentație dezechilibrată. Menta și chimenul ajută
+      tradițional la disconfortul abdominal și balonare, ghimbirul la stările
+      de greață, iar feniculul și anasonul susțin confortul digestiv general.
+      Capsule moi cu eliberare țintită și gust rezidual minim — ideal de avut
+      la îndemână în perioada sărbătorilor. Se administrează 1–3 capsule pe
+      zi, cu apă, cu 30–60 de minute înainte de masă.
+    imagine: /images/promotia-pv/digest-cleanse.png
+    pvProrit: 350
+    exclusivLoialitate: false
+  - nume: Wings
+    marime: 5 ml
+    descriere: >-
+      O formulă originală Gary Young, cu 14 uleiuri esențiale — printre care
+      trandafir, roiniță, lemn de santal sacru și tămâie sacră — ce îmbină
+      note florale elegante, citrice dulci și accente lemnoase. Recomandat
+      pentru dezvoltare personală și spirituală, cultivarea încrederii în
+      propriul potențial, depășirea convingerilor limitative și momentele de
+      introspecție și reconectare cu sine. Se folosește prin inhalare,
+      difuzare sau aplicare diluată pe încheieturi, în timpul meditației sau
+      al stabilirii intențiilor — datorită aromei sale deosebite, poate fi
+      purtat chiar și ca parfum natural.
+    imagine: /images/promotia-pv/wings.png
+    pvProrit: 450
+    exclusivLoialitate: false

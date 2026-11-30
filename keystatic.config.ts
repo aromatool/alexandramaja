@@ -18,7 +18,7 @@ export default config({
     brand: { name: 'Alexandra Maja' },
     navigation: {
       Conținut: ['biblioteca', 'atelier', 'vorbeDeLeac', 'oferteYoungLiving'],
-      Pagini: ['home', 'despre', 'atelierPage', 'announcement', 'cartePage', 'vorbeDeLeacPage'],
+      Pagini: ['home', 'despre', 'atelierPage', 'announcement', 'cartePage', 'vorbeDeLeacPage', 'promotiaPV'],
     },
   },
   // --- Pagini editabile (text din paginile „construite") ---
@@ -352,6 +352,80 @@ export default config({
           defaultValue:
             'În fiecare lună, invit pe cineva din domeniul sănătății — medici, nutriționiști, moașe — pentru o discuție așezată despre prevenție și stare de bine. Vorbe alese, cu grijă.',
         }),
+      },
+    }),
+    // --- Promoția PV a lunii (pagina /oferte-young-living) ---
+    // Young Living schimbă lunar cadourile oferite la fiecare prag de PV, dar
+    // structura rămâne aceeași. „Cadouri" e un catalog plat — fiecare cadou
+    // are propriul prag („de la ce PV se primește"), iar pagina calculează
+    // singură ce apare la fiecare prag din „Praguri" (cumulativ, ca în
+    // promoția reală: la un prag mai mare primești și cadourile de la
+    // pragurile mai mici). Așa nu se repetă descrierea de mai multe ori.
+    promotiaPV: singleton({
+      label: 'Promoția PV a lunii',
+      path: 'src/content/pages/promotia-pv',
+      schema: {
+        luna: fields.text({
+          label: 'Luna promoției',
+          description: 'Ex: „Decembrie 2026" — apare în titlul paginii.',
+        }),
+        titlu: fields.text({
+          label: 'Titlu',
+          description: 'Ex: „Descoperă noi orizonturi".',
+        }),
+        introducere: fields.text({
+          label: 'Introducere',
+          multiline: true,
+        }),
+        imagineGrup: fields.image({
+          label: 'Poză cu toate cadourile (opțional)',
+          directory: 'public/images/promotia-pv',
+          publicPath: '/images/promotia-pv/',
+        }),
+        transportGratuitPV: fields.integer({
+          label: 'Prag PV pentru transport gratuit (opțional)',
+          description: 'Gol = nu arată nimic despre transport gratuit luna asta.',
+        }),
+        praguri: fields.array(
+          fields.object({
+            pv: fields.integer({ label: 'Prag PV' }),
+            valoare: fields.text({
+              label: 'Valoarea cadourilor la acest prag',
+              description: 'Textul exact din materialul Young Living, ex: „283,24 €".',
+            }),
+          }),
+          {
+            label: 'Pragurile PV și valoarea cadourilor',
+            description: 'Un rând per prag din materialul lunii — de la cel mai mare la cel mai mic.',
+            itemLabel: (p) => (p.fields.pv.value ? `${p.fields.pv.value} PV` : 'Prag'),
+          }
+        ),
+        cadouri: fields.array(
+          fields.object({
+            nume: fields.text({ label: 'Nume produs' }),
+            marime: fields.text({ label: 'Mărime (opțional)', description: 'Ex: „5 ml", „100 g".' }),
+            descriere: fields.text({ label: 'Descriere', multiline: true }),
+            imagine: fields.image({
+              label: 'Poză produs',
+              directory: 'public/images/promotia-pv',
+              publicPath: '/images/promotia-pv/',
+            }),
+            pvProrit: fields.integer({
+              label: 'De la ce prag PV se primește',
+              description: 'Cadoul apare automat la acest prag și la toate pragurile mai mari.',
+            }),
+            exclusivLoialitate: fields.checkbox({
+              label: 'Exclusiv Recompense de Loialitate',
+              description: 'Bifează dacă materialul spune că e doar pentru comenzi recurente (Loyalty Rewards), nu pentru comenzi unice.',
+              defaultValue: false,
+            }),
+          }),
+          {
+            label: 'Catalogul de cadouri',
+            description: 'Fiecare cadou o singură dată, cu pragul lui — nu-l repeta la fiecare prag.',
+            itemLabel: (p) => p.fields.nume.value || 'Cadou',
+          }
+        ),
       },
     }),
   },
