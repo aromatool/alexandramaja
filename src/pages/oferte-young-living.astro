@@ -32,10 +32,10 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
 
   <PvPromoSection />
 
-  <BotanicalDivider />
-
   {
     produsulLunii.length > 0 && (
+      <>
+      <BotanicalDivider />
       <section class="section yl-featured-section">
         <div class="container-narrow mx-auto">
           <h2 class="yl-section-title">Produsul lunii</h2>
@@ -46,25 +46,25 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
           </div>
         </div>
       </section>
+      </>
     )
   }
 
-  <BotanicalDivider />
-
-  <section class="section">
-    <div class="container-narrow mx-auto">
-      <h2 class="yl-section-title">Ofertele curente</h2>
-    </div>
-    <div class="container">
-      {ofertele.length === 0 ? (
-        <p class="yl-empty">Momentan nu sunt alte oferte adăugate — revino curând.</p>
-      ) : (
-        <div class="yl-grid">
-          {ofertele.map((o) => <YlOfferCard offer={o} />)}
+  {ofertele.length > 0 && (
+    <>
+      <BotanicalDivider />
+      <section class="section">
+        <div class="container-narrow mx-auto">
+          <h2 class="yl-section-title">Ofertele curente</h2>
         </div>
-      )}
-    </div>
-  </section>
+        <div class="container">
+          <div class="yl-grid">
+            {ofertele.map((o) => <YlOfferCard offer={o} />)}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
 
   <BlackFridayBag />
 </BaseLayout>
