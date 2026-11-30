@@ -26,7 +26,7 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
   <section class="section yl-hero">
     <div class="container-narrow mx-auto">
       <span class="eyebrow">Young Living · Team Maja</span>
-      <h1>Oferte Young Living</h1><p>Toate promoțiile lunii, într-un singur loc.</p><nav class="yl-jump" aria-label="Navigare oferte"><a href="#pv-praguri">Cadouri PV</a><a href="#alte-oferte">Oferte speciale și echipă</a></nav>
+      <h1>Magia sărbătorilor<br /><span>cu Young Living</span></h1><p>Ofertele lunii decembrie 2026 · Cadouri, reduceri și surprize pentru tine și cei dragi.</p><nav class="yl-jump" aria-label="Navigare oferte"><a href="#pv-praguri">Cadouri PV</a><a href="#alte-oferte">Oferte speciale și echipă</a></nav>
     </div>
   </section>
 
@@ -74,9 +74,10 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
   .yl-hero {
     text-align: center;
   }
-  .yl-hero h1 {
-    margin: 0.5rem 0;
-  }
+  .yl-hero h1 { margin: .5rem 0 .75rem; font-size:clamp(2.6rem,5vw,4.2rem); line-height:1.08; }
+  .yl-hero h1 span{color:#8b352d;}
+  .section.yl-hero{padding-block:clamp(1.75rem,4vw,3rem) 1rem;}
+  .yl-hero p{margin:0 auto;max-width:620px;}
 
   .yl-section-title {
     text-align: center;
