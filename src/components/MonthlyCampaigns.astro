@@ -9,25 +9,29 @@ const groups = [
         "30 Oil Bundle – Comfort & Cheer",
         "−20%",
         "Reducere de 20% la setul de 30 de uleiuri.",
-        "Pentru cei care iubesc să descopere arome noi."
+        "Pentru cei care iubesc să descopere arome noi.",
+        "/images/monthly-preview/comfort.webp"
       ],
       [
         "Peaceful Ylang Ylang",
         "Ylang Ylang cadou",
         "Primești Ylang Ylang cadou în cadrul setului.",
-        "Setul include Peace & Calming Roll-On, conform imaginii promoționale."
+        "Setul include Peace & Calming Roll-On, conform imaginii promoționale.",
+        "/images/monthly-preview/peaceful.webp"
       ],
       [
         "Fresh Winter",
         "Eucalyptus Radiata cadou",
         "Primești Eucalyptus Radiata 5 ml cadou.",
-        "Setul include Breathe Again Roll-On, conform imaginii promoționale."
+        "Setul include Breathe Again Roll-On, conform imaginii promoționale.",
+        "/images/monthly-preview/fresh.webp"
       ],
       [
         "Myrrh · 3 Wise Men · The Gift",
         "−15% individual",
         "Reducere de 15% la fiecare dintre cele trei uleiuri.",
-        "Myrrh 15 ml, 3 Wise Men 15 ml, The Gift 5 ml. Din 1 decembrie, pe Loyalty Rewards și comenzi unice."
+        "Myrrh 15 ml, 3 Wise Men 15 ml, The Gift 5 ml. Din 1 decembrie, pe Loyalty Rewards și comenzi unice.",
+        "/images/monthly-preview/festive-oils.webp"
       ]
     ]
   },
@@ -40,25 +44,29 @@ const groups = [
         "A Festive Touch",
         "Ediție limitată",
         "Christmas Spirit Foaming Hand Soap Concentrate 59 ml și dispenser 500 ml.",
-        "Concentrat de săpun spumant și dispenser reutilizabil din sticlă mată cu pompă metalică. Materialul nu precizează o reducere sau un cadou."
+        "Concentrat de săpun spumant și dispenser reutilizabil din sticlă mată cu pompă metalică. Materialul nu precizează o reducere sau un cadou.",
+        "/images/monthly-preview/soap.webp"
       ],
       [
         "Santa’s Home Favourites",
-        "Accesoriu cadou",
+        "Pulverizator cadou",
         "Set Let It Shine, cu Fresh Lemon și pulverizator.",
-        "Din 1 decembrie, pe Loyalty Rewards și comenzi unice."
+        "Din 1 decembrie, pe Loyalty Rewards și comenzi unice.",
+        "/images/monthly-preview/santa.webp"
       ],
       [
         "Spotless Nest",
-        "Accesoriu cadou",
+        "Pulverizator cadou",
         "Thieves Household Cleaner și pulverizator.",
-        "Din 1 decembrie, pe Loyalty Rewards și comenzi unice."
+        "Din 1 decembrie, pe Loyalty Rewards și comenzi unice.",
+        "/images/monthly-preview/spotless.webp"
       ],
       [
         "Clean & Shine",
-        "Accesoriu cadou",
+        "Perie cadou",
         "Thieves Kitchen and Bath Scrub și perie.",
-        "Din 1 decembrie, pe Loyalty Rewards și comenzi unice."
+        "Din 1 decembrie, pe Loyalty Rewards și comenzi unice.",
+        "/images/monthly-preview/clean.webp"
       ]
     ]
   },
@@ -71,13 +79,8 @@ const groups = [
         "Master Advanced Nutrition™ 3-Pack",
         "2 + 1 gratuit",
         "Cumperi două produse și primești al treilea gratuit.",
-        "Unul dintre cele mai complexe suplimente nutritive de la Young Living.\nNu vorbim despre un simplu complex de multivitamine, ci despre trei formule complementare, reunite într-un singur pliculeț zilnic, cu vitamine, minerale, fitonutrienți și antioxidanți.\n\nDisponibil din 1 decembrie, pe Loyalty Rewards și comenzi unice."
-      ],
-      [
-        "Balance & Core",
-        "Acces anticipat",
-        "Un set la preț întreg, două seturi −10%, trei seturi −15%.",
-        "Calificare: minimum 150 PV din Gift Guide de noiembrie până la 30 noiembrie. Oferta este destinată persoanelor care s-au calificat; perioada exactă de acces nu este indicată."
+        "Unul dintre cele mai complexe suplimente nutritive de la Young Living.\nNu vorbim despre un simplu complex de multivitamine, ci despre trei formule complementare, reunite într-un singur pliculeț zilnic, cu vitamine, minerale, fitonutrienți și antioxidanți.\n\nDisponibil din 1 decembrie, pe Loyalty Rewards și comenzi unice.",
+        "/images/monthly-preview/nutrition.webp"
       ]
     ]
   },
@@ -125,7 +128,7 @@ const groups = [
 <div class="container">
 <header class="campaign-head"><span class="eyebrow">Decembrie 2026</span><h2>Mai multe bucurii luna aceasta</h2><p>Descoperă ofertele speciale, beneficiile pentru echipă și evenimentele lunii.</p></header>
 <div class="campaign-tabs" role="group" aria-label="Categorii de oferte">{groups.map((g,i)=><button type="button" data-category={g.id} aria-pressed={i===0?'true':'false'}>{g.title}<small>{g.items.length}</small></button>)}</div>
-{groups.map((g,i)=><div class="campaign-panel" data-category-panel={g.id} hidden={i!==0}><header><h3>{g.title}</h3><p>{g.intro}</p></header><div class="campaign-grid">{g.items.map(([title,badge,summary,detail])=><article class="campaign-card"><div class="campaign-art"><span>{badge}</span></div><div class="campaign-copy"><h4>{title}</h4><p>{summary}</p><details><summary>Condiții și detalii</summary><p>{detail}</p></details></div></article>)}</div></div>)}
+{groups.map((g,i)=><div class="campaign-panel" data-category-panel={g.id} hidden={i!==0}><header><h3>{g.title}</h3><p>{g.intro}</p></header><div class="campaign-grid">{g.items.map(([title,badge,summary,detail,photo])=><article class="campaign-card"><div class:list={["campaign-art",{"has-photo":!!photo}]}>{photo && <img src={photo} alt={title} loading="lazy" decoding="async" />}<span>{badge}</span></div><div class="campaign-copy"><h4>{title}</h4><p>{summary}</p><details><summary>Condiții și detalii</summary><p>{detail}</p></details></div></article>)}</div></div>)}
 <p class="campaign-note">Informații din materialele promoționale primite. Se aplică termenii și condițiile Young Living.</p>
 </div></section>
 <script>
@@ -141,4 +144,4 @@ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(b=>b.setAttribute('
 .campaign-tabs{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-bottom:1.75rem}.campaign-tabs button{border:1px solid #d8cfc0;border-radius:999px;background:var(--cream);padding:.7rem 1rem;color:var(--olive);font:inherit;cursor:pointer;display:flex;gap:.6rem;align-items:center}.campaign-tabs button[aria-pressed=true]{background:var(--olive);color:white}.campaign-tabs small{font-size:.75rem;opacity:.8}
 .campaign-panel{background:var(--cream);padding:clamp(1rem,3vw,2rem);border-radius:20px}.campaign-panel header{margin-bottom:1.25rem}.campaign-panel header h3{margin:0;font-size:1.8rem}.campaign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}.campaign-card{border:1px solid #e1d8ca;border-radius:14px;overflow:hidden;background:#fffdfa}.campaign-art{min-height:110px;display:grid;place-items:center;padding:1.2rem;background:linear-gradient(135deg,#e9e0d1,#d7decf);text-align:center}.campaign-art span{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.9rem);color:var(--olive);line-height:1.2}.campaign-copy{padding:1.2rem}.campaign-copy h4{font-size:1.3rem;margin:0 0 .6rem;line-height:1.3}.campaign-copy p{font-size:.95rem;line-height:1.55;margin:.4rem 0}.campaign-copy details{border-top:1px solid #e1d8ca;margin-top:1rem;padding-top:.7rem}.campaign-copy summary{cursor:pointer;color:var(--olive);font-size:.85rem}.campaign-copy details p{white-space:pre-wrap;color:var(--text-muted);font-size:.88rem}.campaign-note{text-align:center;font-size:.8rem;color:var(--text-muted);margin:1rem 0}
 @media(max-width:850px){.campaign-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.campaign-grid{grid-template-columns:1fr}.campaign-tabs{justify-content:flex-start}.campaign-tabs button{font-size:.85rem}}
-</style>
+.campaign-art.has-photo{position:relative;padding:0;display:block;aspect-ratio:4/3;min-height:0;overflow:hidden;background:#eae3d8}.campaign-art.has-photo img{width:100%;height:100%;object-fit:cover;object-position:center 65%;display:block}.campaign-art.has-photo span{position:absolute;top:.7rem;right:.7rem;max-width:85%;background:#a64e32;color:#fff8e9;border:1px solid #e6c181;border-radius:8px;padding:.45rem .7rem;font-size:1rem;box-shadow:0 2px 8px #0003}</style>
