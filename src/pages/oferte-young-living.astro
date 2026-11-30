@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BotanicalDivider from '../components/BotanicalDivider.astro';
-import BlackFridayBag from '../components/BlackFridayBag.astro';
-import YlOfferCard from '../components/YlOfferCard.astro';
+import MonthlyCampaigns from '../components/MonthlyCampaigns.astro';
+
 import PvPromoSection from '../components/PvPromoSection.astro';
 import { getCollection } from 'astro:content';
 
@@ -26,11 +26,13 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
   <section class="section yl-hero">
     <div class="container-narrow mx-auto">
       <span class="eyebrow">Young Living · Team Maja</span>
-      <h1>Oferte Young Living</h1>
+      <h1>Oferte Young Living</h1><p>Toate promoțiile lunii, într-un singur loc.</p><nav class="yl-jump" aria-label="Navigare oferte"><a href="#pv-praguri">Cadouri PV</a><a href="#alte-oferte">Oferte speciale și echipă</a></nav>
     </div>
   </section>
 
   <PvPromoSection />
+  <BotanicalDivider />
+  <MonthlyCampaigns />
 
   {
     produsulLunii.length > 0 && (
@@ -42,7 +44,7 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
         </div>
         <div class="container">
           <div class="yl-grid yl-grid-featured">
-            {produsulLunii.map((o) => <YlOfferCard offer={o} featured />)}
+            {produsulLunii.map((o) => <article class="yl-info">{o.data.image && <img src={o.data.image} alt={o.data.title} loading="lazy" />}<h3>{o.data.title}</h3><p>{o.data.note}</p><p>{o.data.price}</p></article>)}
           </div>
         </div>
       </section>
@@ -59,14 +61,14 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
         </div>
         <div class="container">
           <div class="yl-grid">
-            {ofertele.map((o) => <YlOfferCard offer={o} />)}
+            {ofertele.map((o) => <article class="yl-info">{o.data.image && <img src={o.data.image} alt={o.data.title} loading="lazy" />}<h3>{o.data.title}</h3><p>{o.data.note}</p><p>{o.data.price}</p></article>)}
           </div>
         </div>
       </section>
     </>
   )}
 
-  <BlackFridayBag />
+
 </BaseLayout>
 
 <style>
@@ -96,4 +98,5 @@ const ofertele = all.filter((o) => !o.data.produsulLunii).sort(sortOffers);
   .yl-grid-featured {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
+.yl-jump{display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.yl-jump a{border:1px solid var(--border-soft);padding:.65rem 1rem;border-radius:999px;text-decoration:none;color:#465541;background:#f8f5ef}.yl-info{background:#f8f5ef;border:1px solid var(--border-soft);border-radius:14px;padding:1rem}.yl-info img{width:100%;height:160px;object-fit:contain}
 </style>
