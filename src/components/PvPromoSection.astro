@@ -1,293 +1,139 @@
 ---
-// Promoția PV a lunii — cadourile Young Living se schimbă lună de lună, dar
-// structura rămâne aceeași. Vezi keystatic.config.ts (singleton „promotiaPV")
-// pentru cum intră datele din Keystatic.
-//
-// Fiecare prag din „Praguri" are, de regulă, exact un cadou cu același
-// pvProrit — e „treapta" unde acel cadou se deblochează. Afișăm fiecare
-// cadou o singură dată, pe treapta lui; faptul că treptele de mai sus îl
-// păstrează e comunicat de scara verticală, nu repetând lista.
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
-
 const reader = createReader(process.cwd(), keystaticConfig);
 const promo = await reader.singletons.promotiaPV.read();
-
-const praguri = (promo?.praguri ?? [])
-  .filter((p): p is typeof p & { pv: number } => p.pv != null)
-  .sort((a, b) => a.pv - b.pv);
-
+const praguri = (promo?.praguri ?? []).filter((p): p is typeof p & { pv: number } => p.pv != null).sort((a,b)=>a.pv-b.pv);
 const cadouri = promo?.cadouri ?? [];
-
-type TreaptaCadou = {
-  tip: 'cadou';
-  pv: number;
-  valoare?: string | null;
-  gifturi: typeof cadouri;
-};
-type TreaptaTransport = { tip: 'transport'; pv: number };
-type Treapta = TreaptaCadou | TreaptaTransport;
-
-const trepte: Treapta[] = praguri.map((prag) => ({
-  tip: 'cadou',
-  pv: prag.pv,
-  valoare: prag.valoare,
-  gifturi: cadouri.filter((c) => c.pvProrit === prag.pv),
-}));
-
-if (promo?.transportGratuitPV) {
-  trepte.push({ tip: 'transport', pv: promo.transportGratuitPV });
-}
-trepte.sort((a, b) => a.pv - b.pv);
-
-// Cadouri orfane (prag fără corespondent exact în „Praguri") — plasă de
-// siguranță, ca să nu dispară tăcut un cadou introdus greșit în Keystatic.
-const alteCadouri = cadouri.filter(
-  (c) => c.pvProrit != null && !praguri.some((p) => p.pv === c.pvProrit)
-);
+const shipping = promo?.transportGratuitPV;
+const levels = [...new Set([...praguri.map(p=>p.pv), ...(shipping ? [shipping] : [])])].sort((a,b)=>a-b);
+const active = levels[levels.length-1];
+const giftsAt = (pv:number) => cadouri.filter(c=>c.pvProrit != null && c.pvProrit <= pv && praguri.some(p=>p.pv===c.pvProrit)).sort((a,b)=>(b.pvProrit ?? 0)-(a.pvProrit ?? 0));
+const valueAt = (pv:number) => [...praguri].reverse().find(p=>p.pv<=pv)?.valoare;
+const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c.pvProrit));
 ---
-
-{
-  trepte.length > 0 && (
-    <section class="section pv-section">
-      <div class="container-narrow mx-auto">
-        <span class="eyebrow">
-          Promoția oficială Young Living{promo?.luna ? ` · ${promo.luna}` : ''}
-        </span>
-        {promo?.titlu && <h2>{promo.titlu}</h2>}
+{levels.length > 0 && (
+<section class="section pv-editorial" data-pv-root>
+  <div class="container">
+    <div class:list={['pv-hero', {'pv-no-image': !promo?.imagineGrup}]}>
+      <div class="pv-intro">
+        <span class="pv-kicker">Promoția Young Living{promo?.luna ? ' · '+promo.luna : ''}</span>
+        <h2>{promo?.titlu || 'Bucuria de a primi mai mult'}</h2>
+        {promo?.introducere && <p>{promo.introducere}</p>}
+        {valueAt(active) && <div class="pv-hero-value"><small>Cadouri în valoare de până la</small><strong>{valueAt(active)}</strong></div>}
+        <a href="#pv-praguri" class="pv-link">Descoperă cadourile <span aria-hidden="true">↓</span></a>
       </div>
-
-      {promo?.imagineGrup && (
-        <div class="container pv-group-image">
-          <img src={promo.imagineGrup} alt={promo.titlu ?? 'Cadourile lunii'} loading="lazy" decoding="async" />
+      {promo?.imagineGrup && <div class="pv-hero-photo"><img src={promo.imagineGrup} alt="Selecția de cadouri a lunii" decoding="async" /></div>}
+    </div>
+    <div id="pv-praguri" class="pv-chooser">
+      <span class="pv-kicker">Cadourile lunii</span>
+      <h3>Alege pragul comenzii tale</h3>
+      <p>Descoperă ce cadouri poți primi la fiecare nivel PV.</p>
+      <div class="pv-levels" role="group" aria-label="Praguri PV">
+        {levels.map(pv=><button type="button" class="pv-level" data-pv-level={pv} aria-pressed={pv===active?'true':'false'}>
+          <span class="pv-level-number">{pv} <small>PV</small></span>
+          <span class="pv-level-value">{valueAt(pv) || 'Transport gratuit'}</span>
+          {shipping===pv && valueAt(pv) && <span class="pv-level-extra">+ transport gratuit</span>}
+        </button>)}
+      </div>
+    </div>
+    {levels.map(pv=>{
+      const gifts=giftsAt(pv);
+      const next=levels.find(n=>n>pv);
+      return <div class="pv-panel" data-pv-panel={pv} hidden={pv!==active}>
+        <div class="pv-summary">
+          <div><span class="pv-kicker">La o comandă de {pv} PV</span><h3>{gifts.length} {gifts.length===1?'produs cadou':'produse cadou'}</h3><p>Inclusiv recompensele de loialitate, unde se aplică.</p></div>
+          {valueAt(pv) && <div class="pv-total"><small>Valoarea totală a cadourilor</small><strong>{valueAt(pv)}</strong></div>}
         </div>
-      )}
-
-      <div class="container-narrow mx-auto pv-ladder">
-        {trepte.map((treapta) =>
-          treapta.tip === 'transport' ? (
-            <div class="pv-step pv-step-shipping">
-              <span class="pv-step-marker pv-step-marker-shipping">🚚</span>
-              <div class="pv-step-body">
-                <p class="pv-step-shipping-text">
-                  La <strong>{treapta.pv} PV</strong> — transport gratuit
-                </p>
-              </div>
+        {shipping && pv>=shipping && <p class="pv-shipping">✓ Transport gratuit de la {shipping} PV</p>}
+        <div class="pv-products">
+          {gifts.map(c=><article class="pv-product">
+            <div class="pv-product-photo">
+              <span class="pv-product-tag">{c.exclusivLoialitate?'Loialitate':'Cadou'}</span>
+              {c.imagine && <img src={c.imagine} alt={c.nume ?? ''} loading="lazy" decoding="async" />}
             </div>
-          ) : (
-            <div class="pv-step">
-              <span class="pv-step-marker">
-                {treapta.pv}
-                <small>PV</small>
-              </span>
-              <div class="pv-step-body">
-                {treapta.valoare && (
-                  <p class="pv-step-sentence">
-                    Cadouri cumulate în valoare de <strong>{treapta.valoare}</strong>
-                  </p>
-                )}
-                <div class="pv-gifts">
-                  {treapta.gifturi.map((c) => (
-                    <details class="pv-gift">
-                      <summary>
-                        {c.imagine && <img src={c.imagine} alt={c.nume ?? ''} loading="lazy" decoding="async" />}
-                        <span class="pv-gift-name">
-                          {c.nume}
-                          {c.marime && <span class="pv-gift-size"> — {c.marime}</span>}
-                          {c.exclusivLoialitate && <span class="pv-gift-badge">Recompense de Loialitate</span>}
-                        </span>
-                      </summary>
-                      {c.descriere && <p class="pv-gift-desc">{c.descriere}</p>}
-                    </details>
-                  ))}
-                </div>
-              </div>
+            <div class="pv-product-copy">
+              <small>De la {c.pvProrit} PV</small>
+              <h4>{c.nume}</h4>
+              <p>{c.marime}</p>
+              {c.exclusivLoialitate && <p class="pv-loyalty">Exclusiv prin Recompense de Loialitate</p>}
+              {c.descriere && <details><summary>Despre produs</summary><p>{c.descriere}</p></details>}
             </div>
-          )
-        )}
-
-        {alteCadouri.length > 0 && (
-          <div class="pv-step">
-            <span class="pv-step-marker pv-step-marker-generic">?</span>
-            <div class="pv-step-body">
-              <p class="pv-step-sentence">Alte cadouri din promoția lunii</p>
-              <div class="pv-gifts">
-                {alteCadouri.map((c) => (
-                  <details class="pv-gift">
-                    <summary>
-                      {c.imagine && <img src={c.imagine} alt={c.nume ?? ''} loading="lazy" decoding="async" />}
-                      <span class="pv-gift-name">
-                        {c.nume}
-                        {c.marime && <span class="pv-gift-size"> — {c.marime}</span>}
-                        {c.exclusivLoialitate && <span class="pv-gift-badge">Recompense de Loialitate</span>}
-                      </span>
-                    </summary>
-                    {c.descriere && <p class="pv-gift-desc">{c.descriere}</p>}
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-
+          </article>)}
+        </div>
+        {next != null && <div class="pv-next"><div><span class="pv-kicker">Următorul prag</span><h4>{next} PV{valueAt(next)?' · '+valueAt(next):''}</h4><p>Cu încă {next-pv} PV față de pragul selectat.</p></div><button type="button" data-pv-next={next}>Descoperă următorul prag <span aria-hidden="true">→</span></button></div>}
+      </div>;
+    })}
+    {orphan.length>0 && <div class="pv-orphan"><h3>Alte cadouri din promoția lunii</h3>{orphan.map(c=><details><summary>{c.nume} {c.marime} {c.exclusivLoialitate?'· Recompense de Loialitate':''}</summary>{c.imagine && <img src={c.imagine} alt={c.nume ?? ''} loading="lazy" />}{c.descriere && <p>{c.descriere}</p>}</details>)}</div>}
+    <p class="pv-note">PV reprezintă volumul de puncte al comenzii. Cadourile sunt cumulate conform pragurilor promoției; produsele marcate Loialitate au condiții specifice de eligibilitate.</p>
+  </div>
+</section>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pv-root]').forEach(root=>{
+    const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pv-level]'));
+    const panels=Array.from(root.querySelectorAll<HTMLElement>('[data-pv-panel]'));
+    function select(pv:string) {
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pvLevel===pv)));
+      panels.forEach(p=>p.hidden=p.dataset.pvPanel!==pv);
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.pvLevel!)));
+    root.querySelectorAll<HTMLButtonElement>('[data-pv-next]').forEach(b=>b.addEventListener('click',()=>{
+      const pv=b.dataset.pvNext!;
+      select(pv);
+      buttons.find(t=>t.dataset.pvLevel===pv)?.focus();
+    }));
+  });
+</script>
 <style>
-  .pv-section {
-    text-align: center;
-  }
-  .pv-section h2 {
-    margin: 0.5rem 0 1rem;
-  }
-
-  .pv-group-image {
-    margin: 1.5rem auto 0;
-    max-width: 640px;
-  }
-  .pv-group-image img {
-    width: 100%;
-    border-radius: var(--radius-lg);
-  }
-
-  .pv-ladder {
-    margin-top: 2.5rem;
-    text-align: left;
-  }
-
-  .pv-step {
-    position: relative;
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 1rem;
-    padding-bottom: 2rem;
-  }
-  .pv-step:last-child {
-    padding-bottom: 0;
-  }
-  .pv-step:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    left: 27px;
-    top: 56px;
-    bottom: 0;
-    width: 2px;
-    background: var(--border-soft);
-  }
-
-  .pv-step-marker {
-    position: relative;
-    z-index: 1;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--bg-card);
-    border: 2px solid var(--accent-sage);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    line-height: 1.1;
-    color: var(--accent-sage-dark);
-  }
-  .pv-step-marker small {
-    font-family: var(--font-body);
-    font-size: 0.6rem;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-  }
-  .pv-step-marker-shipping {
-    background-color: var(--tint-sage);
-    border-style: dashed;
-    font-size: 1.4rem;
-  }
-  .pv-step-marker-generic {
-    border-style: dashed;
-    color: var(--text-muted);
-  }
-
-  .pv-step-body {
-    padding-top: 0.4rem;
-  }
-
-  .pv-step-sentence {
-    margin: 0 0 0.75rem;
-    font-size: 1.05rem;
-    color: var(--text-main);
-  }
-  .pv-step-sentence strong {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    color: var(--accent-sage-dark);
-  }
-
-  .pv-step-shipping {
-    align-items: center;
-  }
-  .pv-step-shipping .pv-step-body {
-    padding-top: 0;
-  }
-  .pv-step-shipping-text {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--accent-sage-dark);
-  }
-  .pv-step-shipping-text strong {
-    font-family: var(--font-display);
-  }
-
-  .pv-gifts {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .pv-gift {
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-sm);
-    background-color: var(--bg-soft);
-  }
-  .pv-gift summary {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 0.9rem;
-    cursor: pointer;
-    list-style: none;
-  }
-  .pv-gift summary::-webkit-details-marker {
-    display: none;
-  }
-  .pv-gift summary img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-    flex: none;
-  }
-  .pv-gift-name {
-    font-size: 0.95rem;
-    color: var(--text-main);
-  }
-  .pv-gift-size {
-    color: var(--text-muted);
-  }
-  .pv-gift-badge {
-    display: inline-block;
-    margin-left: 0.5rem;
-    font-size: 0.72rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-    background-color: var(--tint-lavender);
-    color: var(--accent-lavender-deep);
-  }
-  .pv-gift-desc {
-    margin: 0;
-    padding: 0 0.9rem 0.9rem calc(42px + 0.9rem + 0.75rem);
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: var(--text-secondary);
-  }
+.pv-editorial{--pv-olive:#465541;--pv-cream:#f8f5ef;--pv-sand:#eae3d8;--pv-ink:#312d1d;--pv-muted:#726657;color:var(--pv-ink)}
+.pv-editorial [hidden]{display:none!important}
+.pv-hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--pv-sand);border-radius:24px;overflow:hidden}
+.pv-hero.pv-no-image{grid-template-columns:1fr}
+.pv-intro{padding:clamp(2rem,5vw,4.5rem);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.pv-kicker{display:block;font-family:var(--font-body);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--pv-muted)}
+.pv-intro h2{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;margin:.8rem 0 1rem;color:var(--pv-olive)}
+.pv-intro p{line-height:1.7;color:var(--pv-muted);margin:0 0 1.5rem}
+.pv-hero-photo{min-width:0;display:flex;align-items:center;justify-content:center;background:#e4dbce}
+.pv-hero-photo img{width:100%;height:100%;max-height:580px;object-fit:contain;display:block}
+.pv-hero-value{display:flex;flex-direction:column;margin:.5rem 0 1.5rem;color:var(--pv-olive)}
+.pv-hero-value small,.pv-total small{font-size:.8rem}
+.pv-hero-value strong,.pv-total strong{font-family:var(--font-display);font-size:clamp(2.4rem,4vw,3.5rem);font-weight:500;line-height:1.15}
+.pv-link,.pv-next button{background:var(--pv-olive);color:white;border:0;border-radius:8px;padding:.85rem 1.2rem;text-decoration:none;font:inherit;cursor:pointer}
+.pv-link span,.pv-next button span{margin-left:.5rem}
+.pv-chooser{text-align:center;padding:clamp(2rem,5vw,4rem) 0 1.5rem;scroll-margin-top:100px}
+.pv-chooser h3,.pv-summary h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:.4rem 0}
+.pv-chooser p,.pv-summary p,.pv-next p{color:var(--pv-muted);margin:.3rem 0}
+.pv-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.65rem;margin-top:1.8rem}
+.pv-level{min-height:110px;border:1px solid #d8cfc0;border-radius:14px;background:var(--pv-cream);color:var(--pv-olive);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.8rem;cursor:pointer;transition:background .2s,color .2s}
+.pv-level[aria-pressed=true]{background:var(--pv-olive);color:#fff;border-color:var(--pv-olive)}
+.pv-level:hover:not([aria-pressed=true]){background:var(--pv-sand)}
+.pv-level-number{font-family:var(--font-display);font-size:1.85rem;line-height:1.15}
+.pv-level-number small{font-size:.8rem}
+.pv-level-value{font-size:.95rem;font-weight:600}
+.pv-level-extra{font-size:.7rem}
+.pv-panel{background:var(--pv-cream);border-radius:20px;padding:clamp(1rem,3vw,2rem)}
+.pv-summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid #e1d8ca}
+.pv-total{display:flex;flex-direction:column;text-align:right;color:var(--pv-olive)}
+.pv-shipping{font-size:.9rem;color:var(--pv-olive);margin:1rem 0 0}
+.pv-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1rem;margin-top:1.5rem;align-items:start}
+.pv-product{min-width:0;border-radius:14px;overflow:hidden;background:#fffdfa;border:1px solid #e8dfd3}
+.pv-product-photo{position:relative;background:#eee9e0;aspect-ratio:1/1;display:grid;place-items:center;padding:2.5rem 1rem 1rem}
+.pv-product-photo img{width:100%;height:100%;max-height:180px;object-fit:contain;mix-blend-mode:multiply}
+.pv-product-tag{position:absolute;top:.7rem;left:.7rem;font-size:.7rem;background:#fffdfa;color:var(--pv-olive);border-radius:999px;padding:.25rem .65rem}
+.pv-product-copy{padding:1rem;overflow-wrap:anywhere}
+.pv-product-copy small{color:var(--pv-muted);font-size:.72rem}
+.pv-product-copy h4{font-family:var(--font-display);font-size:1.2rem;margin:.35rem 0;line-height:1.25}
+.pv-product-copy p{font-size:.85rem;color:var(--pv-muted);margin:.25rem 0}
+.pv-product-copy .pv-loyalty{color:#765568;font-size:.75rem}
+.pv-product-copy details{margin-top:.8rem;font-size:.82rem}
+.pv-product-copy summary{cursor:pointer;color:var(--pv-olive);text-decoration:underline;text-underline-offset:3px}
+.pv-product-copy details p{line-height:1.6;margin-top:.7rem}
+.pv-next{margin-top:1.5rem;background:var(--pv-sand);padding:1.3rem;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.pv-next h4{font-size:1.4rem;margin:.3rem 0}
+.pv-note{font-size:.8rem;color:var(--pv-muted);text-align:center;line-height:1.6;margin:1.5rem auto;max-width:760px}
+.pv-orphan img{width:100px;height:100px;object-fit:contain}
+.pv-editorial :is(button,a,summary):focus-visible{outline:2px solid #98734f;outline-offset:3px}
+@media(max-width:700px){.pv-hero{grid-template-columns:1fr}.pv-hero-photo img{max-height:320px}.pv-intro{padding:1.8rem}.pv-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.pv-level{padding:.5rem;min-height:95px}.pv-level-number{font-size:1.4rem}.pv-level-value{font-size:.8rem}.pv-summary{align-items:flex-start;flex-direction:column}.pv-total{text-align:left}.pv-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.pv-product-copy{padding:.75rem}.pv-product-photo{padding:2rem .65rem .65rem}.pv-next{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.pv-level{transition:none}}
 </style>
