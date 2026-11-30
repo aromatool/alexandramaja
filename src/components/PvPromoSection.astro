@@ -1,7 +1,12 @@
 ---
 // Promoția PV a lunii — cadourile Young Living se schimbă lună de lună, dar
-// structura (praguri cumulative de PV) rămâne aceeași. Vezi keystatic.config.ts
-// (singleton „promotiaPV") pentru cum intră datele din Keystatic.
+// structura rămâne aceeași. Vezi keystatic.config.ts (singleton „promotiaPV")
+// pentru cum intră datele din Keystatic.
+//
+// Fiecare prag din „Praguri" are, de regulă, exact un cadou cu același
+// pvProrit — e „treapta" unde acel cadou se deblochează. Afișăm fiecare
+// cadou o singură dată, pe treapta lui; faptul că treptele de mai sus îl
+// păstrează e comunicat de scara verticală, nu repetând lista.
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 
@@ -10,28 +15,46 @@ const promo = await reader.singletons.promotiaPV.read();
 
 const praguri = (promo?.praguri ?? [])
   .filter((p): p is typeof p & { pv: number } => p.pv != null)
-  .sort((a, b) => b.pv - a.pv);
+  .sort((a, b) => a.pv - b.pv);
 
 const cadouri = promo?.cadouri ?? [];
 
-// Cumulativ: la un prag primești și cadourile de la toate pragurile mai mici.
-const cadouriPentruPrag = (pv: number) =>
-  cadouri
-    .filter((c): c is typeof c & { pvProrit: number } => c.pvProrit != null && c.pvProrit <= pv)
-    .sort((a, b) => b.pvProrit - a.pvProrit);
+type TreaptaCadou = {
+  tip: 'cadou';
+  pv: number;
+  valoare?: string | null;
+  gifturi: typeof cadouri;
+};
+type TreaptaTransport = { tip: 'transport'; pv: number };
+type Treapta = TreaptaCadou | TreaptaTransport;
+
+const trepte: Treapta[] = praguri.map((prag) => ({
+  tip: 'cadou',
+  pv: prag.pv,
+  valoare: prag.valoare,
+  gifturi: cadouri.filter((c) => c.pvProrit === prag.pv),
+}));
+
+if (promo?.transportGratuitPV) {
+  trepte.push({ tip: 'transport', pv: promo.transportGratuitPV });
+}
+trepte.sort((a, b) => a.pv - b.pv);
+
+// Cadouri orfane (prag fără corespondent exact în „Praguri") — plasă de
+// siguranță, ca să nu dispară tăcut un cadou introdus greșit în Keystatic.
+const alteCadouri = cadouri.filter(
+  (c) => c.pvProrit != null && !praguri.some((p) => p.pv === c.pvProrit)
+);
 ---
 
 {
-  praguri.length > 0 && (
+  trepte.length > 0 && (
     <section class="section pv-section">
       <div class="container-narrow mx-auto">
-        {promo?.luna && <span class="eyebrow">Promoția PV · {promo.luna}</span>}
+        <span class="eyebrow">
+          Promoția oficială Young Living{promo?.luna ? ` · ${promo.luna}` : ''}
+        </span>
         {promo?.titlu && <h2>{promo.titlu}</h2>}
-        {promo?.transportGratuitPV && (
-          <p class="pv-shipping-banner">
-            🚚 Transport <strong>GRATUIT</strong> la comenzi de minimum <strong>{promo.transportGratuitPV} PV</strong>
-          </p>
-        )}
       </div>
 
       {promo?.imagineGrup && (
@@ -40,19 +63,56 @@ const cadouriPentruPrag = (pv: number) =>
         </div>
       )}
 
-      <div class="container pv-tiers">
-        {praguri.map((prag) => {
-          const gifturi = cadouriPentruPrag(prag.pv);
-          return (
-            <article class="pv-tier">
-              <header class="pv-tier-head">
-                <p class="pv-tier-sentence">
-                  La o comandă de <strong>{prag.pv} PV</strong>
-                  {prag.valoare && <> primești cadouri în valoare de <strong>{prag.valoare}</strong></>}
+      <div class="container-narrow mx-auto pv-ladder">
+        {trepte.map((treapta) =>
+          treapta.tip === 'transport' ? (
+            <div class="pv-step pv-step-shipping">
+              <span class="pv-step-marker pv-step-marker-shipping">🚚</span>
+              <div class="pv-step-body">
+                <p class="pv-step-shipping-text">
+                  La <strong>{treapta.pv} PV</strong> — transport gratuit
                 </p>
-              </header>
+              </div>
+            </div>
+          ) : (
+            <div class="pv-step">
+              <span class="pv-step-marker">
+                {treapta.pv}
+                <small>PV</small>
+              </span>
+              <div class="pv-step-body">
+                {treapta.valoare && (
+                  <p class="pv-step-sentence">
+                    Cadouri cumulate în valoare de <strong>{treapta.valoare}</strong>
+                  </p>
+                )}
+                <div class="pv-gifts">
+                  {treapta.gifturi.map((c) => (
+                    <details class="pv-gift">
+                      <summary>
+                        {c.imagine && <img src={c.imagine} alt={c.nume ?? ''} loading="lazy" decoding="async" />}
+                        <span class="pv-gift-name">
+                          {c.nume}
+                          {c.marime && <span class="pv-gift-size"> — {c.marime}</span>}
+                          {c.exclusivLoialitate && <span class="pv-gift-badge">Recompense de Loialitate</span>}
+                        </span>
+                      </summary>
+                      {c.descriere && <p class="pv-gift-desc">{c.descriere}</p>}
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )
+        )}
+
+        {alteCadouri.length > 0 && (
+          <div class="pv-step">
+            <span class="pv-step-marker pv-step-marker-generic">?</span>
+            <div class="pv-step-body">
+              <p class="pv-step-sentence">Alte cadouri din promoția lunii</p>
               <div class="pv-gifts">
-                {gifturi.map((c) => (
+                {alteCadouri.map((c) => (
                   <details class="pv-gift">
                     <summary>
                       {c.imagine && <img src={c.imagine} alt={c.nume ?? ''} loading="lazy" decoding="async" />}
@@ -66,9 +126,9 @@ const cadouriPentruPrag = (pv: number) =>
                   </details>
                 ))}
               </div>
-            </article>
-          );
-        })}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -81,24 +141,6 @@ const cadouriPentruPrag = (pv: number) =>
   .pv-section h2 {
     margin: 0.5rem 0 1rem;
   }
-  .pv-shipping-banner {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem;
-    max-width: 480px;
-    margin: 0.25rem auto 0;
-    padding: 0.7rem 1.25rem;
-    background-color: var(--tint-sage);
-    border: 1px solid var(--accent-sage);
-    border-radius: var(--radius-lg);
-    font-size: 1rem;
-    color: var(--accent-sage-dark);
-  }
-  .pv-shipping-banner strong {
-    font-family: var(--font-display);
-  }
 
   .pv-group-image {
     margin: 1.5rem auto 0;
@@ -109,35 +151,92 @@ const cadouriPentruPrag = (pv: number) =>
     border-radius: var(--radius-lg);
   }
 
-  .pv-tiers {
-    margin-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .pv-ladder {
+    margin-top: 2.5rem;
     text-align: left;
   }
 
-  .pv-tier {
+  .pv-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+    padding-bottom: 2rem;
+  }
+  .pv-step:last-child {
+    padding-bottom: 0;
+  }
+  .pv-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 56px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-soft);
+  }
+
+  .pv-step-marker {
+    position: relative;
+    z-index: 1;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem 1.4rem;
+    border: 2px solid var(--accent-sage);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--accent-sage-dark);
   }
-  .pv-tier-head {
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-soft);
+  .pv-step-marker small {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
   }
-  .pv-tier-sentence {
-    margin: 0;
-    font-size: 1.1rem;
-    line-height: 1.45;
+  .pv-step-marker-shipping {
+    background-color: var(--tint-sage);
+    border-style: dashed;
+    font-size: 1.4rem;
+  }
+  .pv-step-marker-generic {
+    border-style: dashed;
+    color: var(--text-muted);
+  }
+
+  .pv-step-body {
+    padding-top: 0.4rem;
+  }
+
+  .pv-step-sentence {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
     color: var(--text-main);
   }
-  .pv-tier-sentence strong {
+  .pv-step-sentence strong {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: var(--accent-sage-dark);
+  }
+
+  .pv-step-shipping {
+    align-items: center;
+  }
+  .pv-step-shipping .pv-step-body {
+    padding-top: 0;
+  }
+  .pv-step-shipping-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--accent-sage-dark);
+  }
+  .pv-step-shipping-text strong {
+    font-family: var(--font-display);
   }
 
   .pv-gifts {
