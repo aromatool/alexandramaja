@@ -57,7 +57,7 @@ const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c
               <h4>{c.nume}</h4>
               <p>{c.marime}</p>
               {c.exclusivLoialitate && <p class="pv-loyalty">Exclusiv prin Recompense de Loialitate</p>}
-              {c.descriere && <details><summary>Despre produs</summary><p>{c.descriere}</p></details>}
+              {c.descriere && <><button type="button" class="pv-details-button" data-pv-details>Despre produs <span aria-hidden="true">↗</span></button><dialog class="pv-dialog" aria-label={c.nume ?? 'Despre produs'}><div class="pv-dialog-inner"><button type="button" class="pv-dialog-close" data-pv-close aria-label="Închide">×</button><div class="pv-dialog-head">{c.imagine && <img src={c.imagine} alt="" loading="lazy" />}<div><span class="pv-kicker">Cadourile lunii</span><h3>{c.nume}</h3><p>{c.marime}</p></div></div><div class="pv-description">{c.descriere}</div><p class="pv-dialog-note">Informații cu scop educațional. Respectă instrucțiunile de utilizare și precauțiile de pe eticheta produsului.</p></div></dialog></>}
             </div>
           </article>)}
         </div>
@@ -77,6 +77,12 @@ const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pvLevel===pv)));
       panels.forEach(p=>p.hidden=p.dataset.pvPanel!==pv);
     }
+    root.querySelectorAll<HTMLDialogElement>('.pv-dialog').forEach(dialog=>{
+      const trigger=dialog.previousElementSibling;
+      trigger?.addEventListener('click',()=>dialog.showModal());
+      dialog.querySelector('[data-pv-close]')?.addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+    });
     buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.pvLevel!)));
     root.querySelectorAll<HTMLButtonElement>('[data-pv-next]').forEach(b=>b.addEventListener('click',()=>{
       const pv=b.dataset.pvNext!;
@@ -136,4 +142,14 @@ const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c
 .pv-editorial :is(button,a,summary):focus-visible{outline:2px solid #98734f;outline-offset:3px}
 @media(max-width:700px){.pv-hero{grid-template-columns:1fr}.pv-hero-photo img{max-height:320px}.pv-intro{padding:1.8rem}.pv-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.pv-level{padding:.5rem;min-height:95px}.pv-level-number{font-size:1.4rem}.pv-level-value{font-size:.8rem}.pv-summary{align-items:flex-start;flex-direction:column}.pv-total{text-align:left}.pv-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.pv-product-copy{padding:.75rem}.pv-product-photo{padding:2rem .65rem .65rem}.pv-next{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.pv-level{transition:none}}
+.pv-details-button{display:inline-flex;align-items:center;gap:.45rem;background:none;border:0;padding:0;margin-top:.85rem;color:var(--pv-olive);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pv-dialog{width:min(650px,calc(100% - 2rem));max-height:85dvh;padding:0;border:1px solid #e1d8ca;border-radius:20px;background:#fffdfa;color:var(--pv-ink);box-shadow:0 24px 80px #312d1d33;margin:auto;overflow:auto}
+.pv-dialog::backdrop{background:#312d1d80;backdrop-filter:blur(3px)}
+.pv-dialog-inner{padding:clamp(1.25rem,4vw,2.5rem);position:relative}
+.pv-dialog-close{position:absolute;top:.7rem;right:.7rem;width:2.5rem;height:2.5rem;background:var(--pv-sand);border:0;border-radius:50%;font-size:1.6rem;color:var(--pv-olive);cursor:pointer}
+.pv-dialog-head{display:flex;align-items:center;gap:1.2rem;padding-right:2rem;padding-bottom:1.2rem;border-bottom:1px solid #e1d8ca;margin-bottom:1.4rem}
+.pv-dialog-head img{width:85px;height:110px;object-fit:contain;mix-blend-mode:multiply}.pv-dialog-head h3{margin:.4rem 0;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15}
+.pv-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:1rem;color:var(--pv-ink)}
+.pv-dialog-note{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e1d8ca;color:var(--pv-muted);font-size:.8rem}
+.pv-orphan details p{white-space:pre-wrap}
 </style>
