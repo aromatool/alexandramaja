@@ -30,22 +30,29 @@ const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c
       <h3>Alege pragul comenzii tale</h3>
       <p>Descoperă ce cadouri poți primi la fiecare nivel PV.</p>
       <div class="pv-levels" role="group" aria-label="Praguri PV">
-        {levels.map(pv=><button type="button" class="pv-level" data-pv-level={pv} aria-pressed={pv===active?'true':'false'}>
+        {levels.map(pv=><button type="button" class="pv-level" data-pv-level={pv} data-pv-value={valueAt(pv) || "—"} aria-pressed={pv===active?'true':'false'}>
           <span class="pv-level-number">{pv} <small>PV</small></span>
           <span class="pv-level-value">{valueAt(pv) || 'Transport gratuit'}</span>
           {shipping===pv && valueAt(pv) && <span class="pv-level-extra">+ transport gratuit</span>}
         </button>)}
       </div>
     </div>
+    <div class="pv-simulator" data-pv-simulator>
+      <div class="pv-sim-head"><div><span class="pv-kicker">Simulator de cadouri</span><h3>Ce cadouri poți primi?</h3><p>Introdu sau ajustează numărul de puncte PV.</p></div><label class="pv-sim-input"><span>Puncte PV</span><input type="number" min="0" max="1000000" step="1" value={active} data-pv-input /></label></div>
+      <input class="pv-range" type="range" min="0" max={active} step="1" value={active} aria-label="Simulează punctele PV" data-pv-range />
+      <div class="pv-milestones" aria-label="Praguri promoționale">{levels.map(pv=><button type="button" data-pv-mark={pv} class="pv-mark"><span>{pv} PV</span><small>{shipping===pv?'Transport gratuit':valueAt(pv)}</small></button>)}</div>
+      <div class="pv-sim-result" aria-live="polite"><div><small>Valoarea cumulată a cadourilor</small><strong data-pv-result>{valueAt(active) || '—'}</strong></div><p data-pv-message>Ai atins ultimul prag.</p></div>
+      {shipping && <p class="pv-sim-shipping" data-pv-shipping={shipping}>Transport gratuit de la {shipping} PV</p>}
+    </div>
     {levels.map(pv=>{
       const gifts=giftsAt(pv);
       const next=levels.find(n=>n>pv);
       return <div class="pv-panel" data-pv-panel={pv} hidden={pv!==active}>
         <div class="pv-summary">
-          <div><span class="pv-kicker">La o comandă de {pv} PV</span><h3>{gifts.length} {gifts.length===1?'produs cadou':'produse cadou'}</h3><p>Inclusiv recompensele de loialitate, unde se aplică.</p></div>
+          <div><span class="pv-kicker">La o comandă de {pv} PV</span><h3>{`${gifts.length} ${gifts.length===1?'produs cadou':'produse cadou'}`}</h3><p>Inclusiv recompensele de loialitate, unde se aplică.</p></div>
           {valueAt(pv) && <div class="pv-total"><small>Valoarea totală a cadourilor</small><strong>{valueAt(pv)}</strong></div>}
         </div>
-        {shipping && pv>=shipping && <p class="pv-shipping">✓ Transport gratuit de la {shipping} PV</p>}
+        {shipping && pv>=shipping && <div class="pv-shipping"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h13v13H2zM15 10h4l3 4v4h-7"/><circle cx="6" cy="19" r="2" fill="#465541"/><circle cx="19" cy="19" r="2" fill="#465541"/></svg><div><strong>Transport gratuit</strong><span>Beneficiu disponibil de la {shipping} PV</span></div></div>}
         <div class="pv-products">
           {gifts.map(c=><article class="pv-product">
             <div class="pv-product-photo">
@@ -73,14 +80,38 @@ const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c
   document.querySelectorAll<HTMLElement>('[data-pv-root]').forEach(root=>{
     const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pv-level]'));
     const panels=Array.from(root.querySelectorAll<HTMLElement>('[data-pv-panel]'));
+    const input=root.querySelector<HTMLInputElement>('[data-pv-input]');
+    const range=root.querySelector<HTMLInputElement>('[data-pv-range]');
+    const result=root.querySelector<HTMLElement>('[data-pv-result]');
+    const message=root.querySelector<HTMLElement>('[data-pv-message]');
+    const shippingNote=root.querySelector<HTMLElement>('[data-pv-shipping]');
+    const marks=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pv-mark]'));
+    const max=Number(range?.max || 0);
+    function simulate(raw:number) {
+      const n=Math.max(0,Math.min(1000000,Math.floor(raw || 0)));
+      const reached=buttons.filter(b=>Number(b.dataset.pvLevel)<=n).pop();
+      const next=buttons.find(b=>Number(b.dataset.pvLevel)>n);
+      if(input) input.value=String(n);
+      if(range){range.value=String(Math.min(n,max));range.style.setProperty('--pv-fill', (max ? Math.min(n/max,1)*100 : 0)+'%');}
+      if(result) result.textContent=reached?.dataset.pvValue || '—';
+      if(message) message.textContent=next ? 'Mai sunt '+(Number(next.dataset.pvLevel)-n)+' PV până la pragul de '+next.dataset.pvLevel+' PV.' : 'Ai atins ultimul prag al promoției.';
+      if(shippingNote){const s=Number(shippingNote.dataset.pvShipping);shippingNote.classList.toggle('is-unlocked',n>=s);shippingNote.textContent=n>=s?'✓ Transport gratuit inclus de la '+s+' PV':'Transport gratuit de la '+s+' PV · mai sunt '+(s-n)+' PV';}
+      marks.forEach(b=>b.classList.toggle('is-reached',Number(b.dataset.pvMark)<=n));
+      select(reached?.dataset.pvLevel || '');
+    }
     function select(pv:string) {
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pvLevel===pv)));
       panels.forEach(p=>p.hidden=p.dataset.pvPanel!==pv);
     }
-    buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.pvLevel!)));
+    buttons.forEach(b=>b.addEventListener('click',()=>simulate(Number(b.dataset.pvLevel))));
+    marks.forEach(b=>b.addEventListener('click',()=>simulate(Number(b.dataset.pvMark))));
+    input?.addEventListener('input',()=>{if(input.value!=='')simulate(input.valueAsNumber);});
+    input?.addEventListener('change',()=>simulate(input.valueAsNumber));
+    range?.addEventListener('input',()=>simulate(range.valueAsNumber));
+    simulate(max);
     root.querySelectorAll<HTMLButtonElement>('[data-pv-next]').forEach(b=>b.addEventListener('click',()=>{
       const pv=b.dataset.pvNext!;
-      select(pv);
+      simulate(Number(pv));
       buttons.find(t=>t.dataset.pvLevel===pv)?.focus();
     }));
   });
@@ -115,7 +146,16 @@ const orphan = cadouri.filter(c=>c.pvProrit == null || !praguri.some(p=>p.pv===c
 .pv-panel{background:var(--pv-cream);border-radius:20px;padding:clamp(1rem,3vw,2rem)}
 .pv-summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid #e1d8ca}
 .pv-total{display:flex;flex-direction:column;text-align:right;color:var(--pv-olive)}
-.pv-shipping{font-size:.9rem;color:var(--pv-olive);margin:1rem 0 0}
+.pv-shipping{display:flex;align-items:center;gap:1rem;background:var(--pv-olive);color:#fff;padding:1rem 1.3rem;border-radius:12px;margin:1.25rem 0 0}.pv-shipping svg{flex:none}.pv-shipping strong{display:block;font-family:var(--font-display);font-size:1.4rem;line-height:1.3}.pv-shipping span{display:block;font-size:.85rem;color:#ede9df}
+.pv-simulator{background:var(--pv-cream);border:1px solid #e1d8ca;border-radius:20px;padding:clamp(1rem,3vw,2rem);margin-bottom:1.5rem}
+.pv-sim-head,.pv-sim-result{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.pv-sim-head h3{margin:.4rem 0;font-size:clamp(1.5rem,3vw,2rem)}.pv-sim-head p,.pv-sim-result p{margin:.3rem 0;color:var(--pv-muted);font-size:.9rem}
+.pv-sim-input{display:flex;flex-direction:column;gap:.3rem;font-size:.8rem;color:var(--pv-muted)}.pv-sim-input input{width:7rem;padding:.65rem;border:1px solid #d8cfc0;border-radius:8px;background:#fffdfa;color:var(--pv-olive);font:inherit;font-size:1.2rem}
+.pv-range{width:100%;margin:1.5rem 0 .65rem;accent-color:var(--pv-olive);cursor:pointer}
+.pv-milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:.4rem;margin-bottom:1.25rem}
+.pv-mark{background:transparent;border:0;border-top:3px solid #ddd4c6;padding:.55rem .15rem;color:var(--pv-muted);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:.85rem}.pv-mark small{font-size:.72rem}.pv-mark.is-reached{border-color:var(--pv-olive);color:var(--pv-olive)}
+.pv-sim-result{border-top:1px solid #e1d8ca;padding-top:1rem}.pv-sim-result small{display:block;color:var(--pv-muted);font-size:.8rem}.pv-sim-result strong{display:block;font-family:var(--font-display);font-size:2rem;color:var(--pv-olive)}.pv-sim-shipping{margin:.8rem 0 0;font-size:.9rem;color:var(--pv-muted)}.pv-sim-shipping.is-unlocked{color:var(--pv-olive);font-weight:600}
+@media(max-width:700px){.pv-sim-head,.pv-sim-result{align-items:flex-start;flex-wrap:wrap}.pv-milestones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pv-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1rem;margin-top:1.5rem;align-items:start}
 .pv-product{min-width:0;border-radius:14px;overflow:hidden;background:#fffdfa;border:1px solid #e8dfd3}
 .pv-product-photo{position:relative;background:#eee9e0;aspect-ratio:1/1;display:grid;place-items:center;padding:2.5rem 1rem 1rem}
