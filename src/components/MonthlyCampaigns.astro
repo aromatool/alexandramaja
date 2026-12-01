@@ -1,6 +1,34 @@
 ---
 const groups = [
   {
+    "id": "echipa",
+    "title": "Pentru membrii echipei",
+    "intro": "Împărtășește Young Living, inspiră-i pe ceilalți și bucură-te de cadourile pentru înscrieri din decembrie.",
+    "items": [
+      [
+        "Cadou pentru noii înscriși",
+        "Cadou la 100 PV",
+        "Primești gratuit Revitalising Daily Shampoo, Base (250 ml) la prima comandă de cel puțin 100 PV.",
+        "Oferta se adresează partenerilor noi care plasează prima comandă de minimum 100 PV.",
+        "/images/monthly-preview/enrolee.webp"
+      ],
+      [
+        "Înscrii 2 parteneri noi",
+        "40 € credit",
+        "Primești 40 € credit în contul tău Young Living.",
+        "La înscrierea a 2 parteneri noi, primești un credit cadou de 40 EUR în contul tău YL. Se aplică termenii promoției.",
+        "/images/monthly-preview/enrol-2.webp"
+      ],
+      [
+        "Înscrii 5 parteneri noi",
+        "Egyptian Gold 5 ml cadou",
+        "Primești Egyptian Gold 5 ml, cadoul „Help 5”.",
+        "Înscrie 5 parteneri noi pentru cadoul Egyptian Gold 5 ml. Ajută 5 persoane prin înscriere, reactivare sau aderare la Loyalty Rewards. O nouă modalitate de a obține 1 punct: înscrii 2 parteneri cu 50 PV. Consultă termenii și condițiile.",
+        "/images/monthly-preview/enrol-5.webp"
+      ]
+    ]
+  },
+  {
     "id": "sezon",
     "title": "Cadouri și oferte de sezon",
     "intro": "Arome de sărbătoare și idei de cadouri.",
@@ -85,40 +113,6 @@ const groups = [
     ]
   },
   {
-    "id": "echipa",
-    "title": "Pentru membrii echipei",
-    "intro": "Recompense și condiții pentru parteneri.",
-    "items": [
-      [
-        "Enrolee Promotion",
-        "Cadou la 100 PV",
-        "Revitalising Daily Shampoo Base 250 ml gratuit.",
-        "Pentru partenerii noi care se înscriu cu minimum 100 PV, la prima comandă.",
-        "/images/monthly-preview/enrolee.webp"
-      ],
-      [
-        "Înscrii 2 parteneri noi",
-        "40 € credit",
-        "Primești 40 € credit în contul tău Young Living.",
-        "Se aplică termenii și condițiile promoției Enroller.",
-        "/images/monthly-preview/enrol-2.webp"
-      ],
-      [
-        "Înscrii 5 parteneri noi",
-        "Egyptian Gold 5 ml cadou",
-        "Primești Egyptian Gold 5 ml.",
-        "Se aplică termenii și condițiile promoției Enroller.",
-        "/images/monthly-preview/enrol-5.webp"
-      ],
-      [
-        "Help 5",
-        "Egyptian Gold 5 ml",
-        "Ajută 5 persoane prin înscriere, reactivare sau aderare la Loyalty Rewards.",
-        "O nouă modalitate de a obține 1 punct: înscrii 2 parteneri cu 50 PV. Consultă termenii și condițiile."
-      ]
-    ]
-  },
-  {
     "id": "webinar",
     "title": "Evenimentul lunii",
     "intro": "Educație pentru echipă.",
@@ -141,6 +135,9 @@ const groups = [
 {groups.map((g,i)=><div class="campaign-panel" data-category-panel={g.id} hidden={i!==0}><header><h3>{g.title}</h3><p>{g.intro}</p></header><div class="campaign-grid">{g.items.map(([title,badge,summary,detail,photo])=><article class="campaign-card"><div class:list={["campaign-art",{"has-photo":!!photo}]}>{photo && <img src={photo} alt={title} loading="lazy" decoding="async" />}{!photo && <span>{badge}</span>}</div><div class="campaign-copy"><h4>{title}</h4><p>{summary}</p><details><summary>Condiții și detalii</summary><p>{detail}</p></details></div></article>)}</div></div>)}
 <p class="campaign-note">Informații din materialele promoționale primite. Se aplică termenii și condițiile Young Living.</p>
 </div></section>
+<a class="yl-whatsapp-float" href="https://wa.me/40754015566?text=Bun%C4%83%2C%20Alexandra%21%20Am%20o%20%C3%AEntrebare%20despre%20ofertele%20Young%20Living." target="_blank" rel="noopener noreferrer" aria-label="Ai întrebări? Scrie-i Alexandrei pe WhatsApp">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L4 20.3l1-3.8A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8c-.7-.5-1.6.1-1.6 1.1 0 2.8 3.8 6.5 6.6 6.5 1 0 1.6-.9 1.1-1.6l-1.5-1c-.4-.2-.7.1-1 .5-1.5-.6-2.7-1.8-3.3-3.3.4-.3.7-.6.5-1Z" fill="currentColor"/></svg>
+<span><strong>Ai întrebări?</strong><small>Scrie-i Alexandrei</small></span></a>
 <script>
 document.querySelectorAll<HTMLElement>('[data-campaigns]').forEach(root=>{
 const tabs=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-category]'));
@@ -160,4 +157,8 @@ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(b=>b.setAttribute('
 .campaign-head .eyebrow{color:#94683b;letter-spacing:.13em}
 .campaign-head h2{color:#8b352d;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.08;margin:.6rem 0 .65rem}
 .campaign-head p{margin:0 auto;max-width:620px}
+
+.yl-whatsapp-float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:.65rem;background:#176b46;color:#fff;text-decoration:none;padding:.75rem 1rem;border-radius:999px;box-shadow:0 6px 24px #172e2333;transition:transform .2s,background .2s}
+.yl-whatsapp-float:hover{background:#115537;transform:translateY(-2px);color:#fff}.yl-whatsapp-float:focus-visible{outline:3px solid #c9a56c;outline-offset:3px}.yl-whatsapp-float span{display:flex;flex-direction:column;line-height:1.2}.yl-whatsapp-float strong{font-size:.95rem}.yl-whatsapp-float small{font-size:.75rem;color:#fff}.yl-whatsapp-float svg{flex-shrink:0}
+@media(max-width:520px){.yl-whatsapp-float{padding:.65rem .85rem;right:.75rem}.campaigns{padding-bottom:5rem!important}}
 </style>
