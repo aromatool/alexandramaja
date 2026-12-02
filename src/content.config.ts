@@ -88,9 +88,6 @@ const atelier = defineCollection({
     // Pentru cine e (util mai ales la cărți).
     audience: z.string().optional().nullable(),
     featured: z.boolean().optional().default(false),
-    // Bifat = produsul apare pe pagina „Cutia de Crăciun" (/cutie-craciun),
-    // unde oricine își compune propria cutie din produsele marcate așa.
-    cutieCraciun: z.boolean().optional().default(false),
     // Ordinea de afișare (numere mai mici apar primele). Produsele „în prim-plan"
     // urcă oricum înaintea celorlalte.
     order: z.number().optional().nullable(),

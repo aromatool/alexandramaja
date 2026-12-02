@@ -33,6 +33,14 @@ const ingredients = (d.ingredients ?? [])
   .filter(Boolean);
 const av = availabilityInfo(d);
 
+// Ingredientele care sunt ele însele produse din Atelier devin link.
+const norm = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const siblings = (await getCollection('atelier', ({ data }) => !data.draft)).filter((e) => e.id !== item.id);
+const ingredientHref = (ing: string) => {
+  const hit = siblings.find((e) => norm(e.data.title) === norm(ing));
+  return hit ? `/atelier/${hit.id}` : null;
+};
+
 // Articole legate din Bibliotecă (dacă au fost alese pentru acest produs).
 let related: CollectionEntry<'biblioteca'>[] = [];
 if (d.relatedArticles?.length) {
@@ -141,9 +149,10 @@ if (d.relatedArticles?.length) {
           <div class="prod-block">
             <h2 class="prod-block-h">Ce conține</h2>
             <ul class="prod-ingredients">
-              {ingredients.map((ing) => (
-                <li>{ing}</li>
-              ))}
+              {ingredients.map((ing) => {
+                const href = ingredientHref(ing);
+                return <li>{href ? <a href={href}>{ing}</a> : ing}</li>;
+              })}
             </ul>
           </div>
         )
@@ -431,6 +440,11 @@ if (d.relatedArticles?.length) {
     flex-wrap: wrap;
     gap: 0.5rem 0.6rem;
     padding: 0;
+  }
+  .prod-ingredients a {
+    color: inherit;
+    border-bottom: 1px solid var(--accent-terracotta);
+    text-decoration: none;
   }
   .prod-ingredients li {
     font-size: 0.95rem;

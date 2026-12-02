@@ -22,6 +22,17 @@ aboutText: >-
 aboutPhoto: /images/home/aboutPhoto.jpeg
 noutati:
   - enabled: true
+    tag: Cadou de Crăciun
+    tagColor: terracotta
+    title: Cutii-cadou de Crăciun
+    text: >-
+      Patru cutii făcute de mână, cu preparate din atelier, miere și uleiuri
+      esențiale, în loturi mici, doar pentru sărbători. Sau îți faci una după
+      gustul tău, cu produse din atelier și nu numai.
+    link: /atelier
+    linkLabel: Vezi cutiile
+    image: /images/atelier/cutia-ierburilor-de-iarna/images/0/image.jpg
+  - enabled: true
     tag: Carte nouă
     tagColor: lavender
     title: Dezvoltare personală de la gura sobei

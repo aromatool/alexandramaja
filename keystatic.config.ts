@@ -543,11 +543,6 @@ export default config({
           description: 'Bifat = apare primul și puțin mai mare.',
           defaultValue: false,
         }),
-        cutieCraciun: fields.checkbox({
-          label: 'În Cutia de Crăciun',
-          description: 'Bifat = apare pe pagina „Cutia de Crăciun" (/cutie-craciun), ca produs ce poate fi ales pentru cutie.',
-          defaultValue: false,
-        }),
         order: fields.integer({
           label: 'Ordine (opțional)',
           description:

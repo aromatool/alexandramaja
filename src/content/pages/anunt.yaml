@@ -1,6 +1,6 @@
 enabled: true
-icon: carte
-eyebrow: NOU
-message: Dezvoltare personală de la gura sobei,
-highlight: cartea Alexandrei, este aici
-linkHref: /carte
+icon: eveniment
+eyebrow: DE CRĂCIUN
+message: Cutii-cadou de Crăciun,
+highlight: făcute de mână, în loturi mici
+linkHref: /atelier

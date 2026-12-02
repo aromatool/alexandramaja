@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BotanicalDivider from '../components/BotanicalDivider.astro';
 import AtelierBag from '../components/AtelierBag.astro';
 import ToteIcon from '../components/ToteIcon.astro';
-import { availabilityInfo } from '../lib/atelier';
+import { availabilityInfo, WHATSAPP_NUMBER } from '../lib/atelier';
 import { getCollection } from 'astro:content';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
@@ -129,13 +129,6 @@ const steps = [
     </div>
   </section>
 
-  <!-- ===== Banner sezonier — șterge-l când se încheie sărbătorile ===== -->
-  <section class="atl-seasonal-banner">
-    <div class="container-narrow mx-auto">
-      <a href="/cutie-craciun">Compune-ți cutia de Crăciun →</a>
-    </div>
-  </section>
-
   <BotanicalDivider />
 
   <!-- ================ DE LA PLANTĂ LA PRODUS ================ -->
@@ -180,6 +173,20 @@ const steps = [
           și se termină până le fac din nou.
         </p>
       </header>
+
+      <aside class="atl-xmas-note">
+        <svg class="atl-xmas-cane" viewBox="0 0 32 44" fill="none" aria-hidden="true">
+          <path d="M9 41 V15 a7.5 7.5 0 1 1 15 0" stroke="#b3342f" stroke-width="6" stroke-linecap="round" />
+          <path d="M9 41 V15 a7.5 7.5 0 1 1 15 0" stroke="#fbf7f2" stroke-width="6" stroke-dasharray="3.5 6" />
+        </svg>
+        <div class="atl-xmas-text">
+          <strong>Cutii-cadou de Crăciun</strong>
+          <span>Poți să-ți faci și o cutie după gustul tău, cu produse din atelier și nu numai.</span>
+          <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Bună, Alexandra! Aș vrea să-mi fac o cutie de Crăciun cu produse din atelier și nu numai. Mai multe detalii?')}`}>
+            Scrie-mi pentru detalii →
+          </a>
+        </div>
+      </aside>
 
       <div class="pieces">
         {
@@ -398,22 +405,44 @@ const steps = [
 </BaseLayout>
 
 <style>
-  /* Banner sezonier spre /cutie-craciun — vezi nota din markup. */
-  .atl-seasonal-banner {
-    text-align: center;
-    padding: 1rem 0;
+  /* Notă de sezon — șterge-o când se încheie sărbătorile. */
+  .atl-xmas-note {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+    padding: 1.1rem 1.4rem;
+    background-color: var(--tint-terracotta);
+    border: 1.5px dashed var(--accent-terracotta);
+    border-radius: var(--radius-lg);
   }
-  .atl-seasonal-banner a {
+  .atl-xmas-cane {
+    flex: none;
+    width: 34px;
+    height: 48px;
+    transform: rotate(-8deg);
+  }
+  .atl-xmas-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: var(--text-secondary);
+  }
+  .atl-xmas-text strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .atl-xmas-text a {
+    align-self: flex-start;
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 1.15rem;
-    color: var(--accent-sage-dark);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent-sage);
-  }
-  .atl-seasonal-banner a:hover {
+    font-size: 1.1rem;
     color: var(--accent-terracotta-deep);
-    border-color: var(--accent-terracotta-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-terracotta);
   }
 
   /* Textură discretă „in / hârtie" — foarte subtilă, doar cât să se simtă. */
