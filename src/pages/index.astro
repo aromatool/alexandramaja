@@ -117,10 +117,16 @@ const benefits = home.benefits.map((b, i) => ({
         </div>
         <div class="noutati-grid">
           {activeNoutati.map((n) => (
-            <a href={n.link} class="noutate-card">
+            <a href={n.link} class:list={['noutate-card', { 'noutate-card--festive': n.tagColor === 'festive' }]}>
               {n.image && (
                 <div class="noutate-img">
                   <img src={n.image} alt={n.title} loading="lazy" />
+                  {n.tagColor === 'festive' && (
+                    <svg class="noutate-cane" viewBox="0 0 32 44" fill="none" aria-hidden="true">
+                      <path d="M9 41 V15 a7.5 7.5 0 1 1 15 0" stroke="#b3342f" stroke-width="6" stroke-linecap="round" />
+                      <path d="M9 41 V15 a7.5 7.5 0 1 1 15 0" stroke="#fbf7f2" stroke-width="6" stroke-dasharray="3.5 6" />
+                    </svg>
+                  )}
                 </div>
               )}
               {!n.image && <div class="noutate-img noutate-img--ph" aria-hidden="true"></div>}
@@ -391,6 +397,7 @@ const benefits = home.benefits.map((b, i) => ({
   }
 
   .noutate-img {
+    position: relative;
     flex: none;
     width: 140px;
     background: var(--tint-sage);
@@ -402,6 +409,28 @@ const benefits = home.benefits.map((b, i) => ({
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .noutate-card--festive {
+    background: var(--tint-terracotta);
+    border: 1.5px dashed var(--accent-terracotta);
+  }
+  .noutate-cane {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 30px;
+    height: 42px;
+    padding: 0.25rem 0.3rem;
+    box-sizing: content-box;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    transform: rotate(-8deg);
+    box-shadow: 0 2px 8px rgba(49, 45, 29, 0.18);
+  }
+  .noutate-tag--festive {
+    background: #b3342f;
+    color: #fff;
   }
 
   .noutate-img--ph {

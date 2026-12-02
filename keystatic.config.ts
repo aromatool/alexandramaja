@@ -91,6 +91,7 @@ export default config({
                 { label: 'Lavandă', value: 'lavender' },
                 { label: 'Sage (verde)', value: 'sage' },
                 { label: 'Teracotă', value: 'terracotta' },
+                { label: 'De sărbători (cu acadea)', value: 'festive' },
               ],
               defaultValue: 'lavender',
             }),
