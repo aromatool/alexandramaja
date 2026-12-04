@@ -3,6 +3,7 @@
 // each links to /biblioteca#<slug>, which preselects that category on the
 // Biblioteca index (client-side filter + deep-link).
 import CategoryIcon from './CategoryIcon.astro';
+import { getCollection } from 'astro:content';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../../keystatic.config';
 
@@ -39,6 +40,14 @@ const links: NavItem[] = [
   { href: '/lucreaza-cu-alexandra', label: 'Lucrează cu Alexandra', activeMatch: '/lucreaza-cu-alexandra' },
 ];
 
+// Cât există cel puțin un atelier online publicat, „Ateliere online" ia locul lui
+// „Lucrează cu Alexandra" în meniu (pagina aceea rămâne accesibilă, doar iese din meniu).
+const ateliereOnline = await getCollection('ateliereOnline', ({ data }) => !data.draft);
+if (ateliereOnline.length > 0) {
+  const i = links.findIndex((l) => l.href === '/lucreaza-cu-alexandra');
+  links.splice(i, 1, { href: '/ateliere-online', label: 'Ateliere online', activeMatch: '/ateliere-online' });
+}
+
 // „Vorbe de leac" apare în meniu doar când Alexandra bifează „Arată în meniu"
 // din Keystatic (Pagini → „Vorbe de leac — pagina") — ea decide când anunță public.
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -50,7 +59,7 @@ if (vorbeDeLeacPage?.showInMenu) {
 const path = Astro.url.pathname;
 const isActive = (item: NavItem) => {
   if (!item.activeMatch) return false;
-  return item.activeMatch === '/' ? path === '/' : path.startsWith(item.activeMatch);
+  return item.activeMatch === '/' ? path === '/' : path === item.activeMatch || path.startsWith(item.activeMatch + '/');
 };
 ---
 

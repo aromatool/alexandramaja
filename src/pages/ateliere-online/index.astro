@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BotanicalDivider from '../../components/BotanicalDivider.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('ateliereOnline')).filter((a) => !a.data.draft);
+
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
+
+const upcoming = all.filter((a) => a.data.date >= today).sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const past = all.filter((a) => a.data.date < today).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<BaseLayout
+  title="Ateliere online"
+  description="Ateliere live pe Zoom, în grup mic: faci împreună cu Alexandra sare de baie, bombe de baie, unt și loțiune de corp, de acasă."
+>
+  <section class="section ao-hero">
+    <div class="container-narrow mx-auto">
+      <span class="eyebrow">Live pe Zoom · grupuri mici</span>
+      <h1>Ateliere online</h1>
+      <p class="lead">
+        Facem lucrurile împreună, în timp real: tu acasă, cu ingredientele pregătite, eu în atelier.
+        Îți rezervi un loc, primești linkul pe email și te alături live.
+      </p>
+    </div>
+  </section>
+
+  <section class="section ao-list-section">
+    <div class="container">
+      {
+        upcoming.length === 0 ? (
+          <p class="ao-empty">Următoarele ateliere vor apărea aici — revino curând.</p>
+        ) : (
+          <div class="ao-list">
+            {upcoming.map((a) => (
+              <a href={`/ateliere-online/${a.id}`} class="ao-card">
+                <div class:list={['ao-card-media', { 'ao-card-media--ph': !a.data.image }]}>
+                  {a.data.image && <img src={a.data.image} alt={a.data.title} loading="lazy" decoding="async" />}
+                </div>
+                <div class="ao-card-body">
+                  <span class="ao-date">{fmt(a.data.date)} · {a.data.time}</span>
+                  <h2 class="ao-card-title">{a.data.title}</h2>
+                  <p class="ao-card-text">{a.data.shortDescription}</p>
+                  <div class="ao-card-foot">
+                    <span class="price-tag">{a.data.price}</span>
+                    {a.data.soldOut ? (
+                      <span class="ao-soft">Locurile s-au terminat</span>
+                    ) : (
+                      <span class="ao-link">Vezi detalii →</span>
+                    )}
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        past.length > 0 && (
+          <div class="ao-past">
+            <h2 class="ao-past-h">Au mai avut loc</h2>
+            <ul>
+              {past.map((a) => (
+                <li>
+                  <a href={`/ateliere-online/${a.id}`}>{a.data.title}</a>
+                  <span>{fmt(a.data.date)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <BotanicalDivider />
+</BaseLayout>
+
+<style>
+  .ao-hero {
+    text-align: center;
+  }
+  .ao-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .ao-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .ao-list {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .ao-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ao-card:hover {
+    border-color: var(--accent-lavender);
+    box-shadow: 0 4px 20px rgba(154, 122, 132, 0.12);
+  }
+  .ao-card-media {
+    aspect-ratio: 1 / 1;
+    background: var(--tint-sage);
+  }
+  .ao-card-media--ph {
+    background: linear-gradient(135deg, var(--tint-lavender) 0%, var(--tint-sage) 100%);
+  }
+  .ao-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ao-card-body {
+    padding: 1.4rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ao-date {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta-deep);
+  }
+  .ao-card-title {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .ao-card-text {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .ao-card-foot {
+    margin-top: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .ao-link {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--accent-sage-dark);
+  }
+  .ao-soft {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .ao-past {
+    max-width: 820px;
+    margin: 3rem auto 0;
+  }
+  .ao-past-h {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+  .ao-past ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ao-past li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .ao-past a {
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 720px) {
+    .ao-card {
+      grid-template-columns: 280px 1fr;
+    }
+    .ao-card-media {
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>

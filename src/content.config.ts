@@ -152,4 +152,26 @@ const oferteYoungLiving = defineCollection({
   }),
 });
 
-export const collections = { biblioteca, atelier, vorbeDeLeac, oferteYoungLiving };
+// Ateliere online (live pe Zoom, cu plată prin Stripe) — pagină permanentă
+// (/ateliere-online). Alexandra adaugă fiecare atelier din Keystatic.
+const ateliereOnline = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdoc}', base: './src/content/ateliere-online' }),
+  schema: z.object({
+    title: z.string(),
+    shortDescription: z.string(),
+    image: z.string().optional().nullable(),
+    date: z.coerce.date(),
+    time: z.string(),
+    duration: z.string().optional().nullable(),
+    price: z.string(),
+    seats: z.number().optional().nullable(),
+    soldOut: z.boolean().optional().default(false),
+    stripeLink: z.string().optional().nullable(),
+    zoomRegisterLink: z.string().optional().nullable(),
+    needs: z.array(z.string()).optional().default([]),
+    recording: z.boolean().optional().default(false),
+    draft: z.boolean().optional().default(false),
+  }),
+});
+
+export const collections = { biblioteca, atelier, vorbeDeLeac, oferteYoungLiving, ateliereOnline };

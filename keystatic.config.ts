@@ -17,7 +17,7 @@ export default config({
   ui: {
     brand: { name: 'Alexandra Maja' },
     navigation: {
-      Conținut: ['biblioteca', 'atelier', 'vorbeDeLeac', 'oferteYoungLiving'],
+      Conținut: ['biblioteca', 'atelier', 'ateliereOnline', 'vorbeDeLeac', 'oferteYoungLiving'],
       Pagini: ['home', 'despre', 'atelierPage', 'announcement', 'cartePage', 'vorbeDeLeacPage', 'promotiaPV'],
     },
   },
@@ -720,6 +720,71 @@ export default config({
         detalii: fields.markdoc({
           label: 'Detalii (opțional)',
           description: 'Descriere mai lungă, dacă vrei — nu e obligatorie.',
+        }),
+      },
+    }),
+    // --- Ateliere online (live pe Zoom, plătite prin Stripe) ---
+    ateliereOnline: collection({
+      label: 'Ateliere online',
+      slugField: 'title',
+      path: 'src/content/ateliere-online/*',
+      format: { contentField: 'detalii' },
+      entryLayout: 'content',
+      columns: ['title', 'date', 'price', 'draft'],
+      schema: {
+        title: fields.slug({
+          name: { label: 'Titlul atelierului' },
+          slug: { label: 'Adresă (slug în URL)', description: 'Se generează din titlu.' },
+        }),
+        shortDescription: fields.text({
+          label: 'Descriere scurtă',
+          description: 'Una-două propoziții, apar în listă și sub titlu.',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        image: fields.image({
+          label: 'Fotografie',
+          directory: 'public/images/ateliere-online',
+          publicPath: '/images/ateliere-online/',
+        }),
+        date: fields.date({ label: 'Data atelierului', validation: { isRequired: true } }),
+        time: fields.text({
+          label: 'Ora de început (ora României)',
+          description: 'Ex: „18:00".',
+          validation: { isRequired: true },
+        }),
+        duration: fields.text({ label: 'Cât durează (opțional)', description: 'Ex: „aprox. 2 ore".' }),
+        price: fields.text({ label: 'Preț', description: 'Ex: „120 lei".', validation: { isRequired: true } }),
+        seats: fields.integer({ label: 'Număr de locuri (opțional)', description: 'Apare ca „grup mic, maxim N persoane". Limita reală se pune în linkul Stripe.' }),
+        soldOut: fields.checkbox({
+          label: 'Locurile s-au terminat',
+          description: 'Bifat = butonul de rezervare dispare și apare un mesaj blând.',
+          defaultValue: false,
+        }),
+        stripeLink: fields.text({
+          label: 'Link de plată Stripe (Payment Link)',
+          description: 'Gol = apare „Înscrierile se deschid în curând". Setează în Stripe adresa de după plată: https://alexandramaja.ro/ateliere-online/<slug-ul-de-sus>?rezervat=1',
+        }),
+        zoomRegisterLink: fields.text({
+          label: 'Link de înregistrare Zoom (opțional)',
+          description: 'Dacă îl completezi, apare după plată, ca omul să se înregistreze cu același email.',
+        }),
+        needs: fields.array(fields.text({ label: 'Ingredient / ustensilă' }), {
+          label: 'Ce trebuie să aibă pregătit participantul',
+          itemLabel: (p) => p.value || 'Element',
+        }),
+        recording: fields.checkbox({
+          label: 'Participanții primesc înregistrarea',
+          defaultValue: false,
+        }),
+        draft: fields.checkbox({
+          label: 'Ciornă',
+          description: 'Bifat = nu apare pe site.',
+          defaultValue: false,
+        }),
+        detalii: fields.markdoc({
+          label: 'Ce vom face (descriere lungă)',
+          description: 'Povestea atelierului, ce vor învăța, cum decurge.',
         }),
       },
     }),

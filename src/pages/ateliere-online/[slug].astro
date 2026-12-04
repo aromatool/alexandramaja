@@ -1,0 +1,297 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('ateliereOnline', ({ data }) => !data.draft);
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: CollectionEntry<'ateliereOnline'>;
+}
+
+const { item } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
+const isPast = d.date < today;
+
+// Stripe pune acest id în plată, iar webhook-ul îl scrie în Sheet ca să știm la ce atelier s-a înscris omul.
+const payUrl = d.stripeLink
+  ? `${d.stripeLink}${d.stripeLink.includes('?') ? '&' : '?'}client_reference_id=${encodeURIComponent(item.id)}`
+  : null;
+
+const dateLong = d.date.toLocaleDateString('ro-RO', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout title={d.title} description={d.shortDescription}>
+  <article class="ao">
+    <div class="container">
+      <a href="/ateliere-online" class="ao-back">← Ateliere online</a>
+
+      <div class="ao-grid">
+        <div class="ao-media">
+          {
+            d.image ? (
+              <img src={d.image} alt={d.title} loading="eager" />
+            ) : (
+              <div class="ao-media-ph" aria-hidden="true"></div>
+            )
+          }
+        </div>
+
+        <div class="ao-info">
+          <span class="ao-eyebrow">Atelier online · live pe Zoom</span>
+          <h1 class="ao-title">{d.title}</h1>
+          <p class="ao-lead">{d.shortDescription}</p>
+
+          <dl class="ao-facts">
+            <div>
+              <dt>Când</dt>
+              <dd>{dateLong}, ora {d.time}</dd>
+            </div>
+            {d.duration && (
+              <div>
+                <dt>Durată</dt>
+                <dd>{d.duration}</dd>
+              </div>
+            )}
+            {d.seats && (
+              <div>
+                <dt>Grup</dt>
+                <dd>mic, maxim {d.seats} persoane</dd>
+              </div>
+            )}
+            {d.recording && (
+              <div>
+                <dt>După</dt>
+                <dd>primești și înregistrarea</dd>
+              </div>
+            )}
+          </dl>
+
+          <div class="ao-buy">
+            <span class="price-tag">{d.price}</span>
+            {
+              isPast ? (
+                <p class="ao-note">Acest atelier a avut loc. Următoarele apar pe pagina de ateliere.</p>
+              ) : d.soldOut ? (
+                <p class="ao-note">
+                  Toate locurile din acest atelier sunt luate. Scrie-mi dacă vrei să te anunț la următorul.
+                </p>
+              ) : payUrl ? (
+                <a href={payUrl} class="btn btn-primary ao-cta">Rezervă-ți locul</a>
+              ) : (
+                <p class="ao-note">Înscrierile se deschid în curând.</p>
+              )
+            }
+          </div>
+
+          <div id="ao-reserved" class="ao-reserved" hidden>
+            <strong>Locul tău e rezervat. Mulțumesc!</strong>
+            {d.zoomRegisterLink ? (
+              <>
+                <p>
+                  Încă un pas: înregistrează-te în Zoom cu <strong>același email</strong> cu care ai plătit. Îți aprob
+                  înscrierea (de obicei în câteva ore), iar Zoom îți trimite pe email linkul tău personal.
+                </p>
+                <p>
+                  <a href={d.zoomRegisterLink} class="btn btn-outline">Înregistrează-te în Zoom</a>
+                </p>
+              </>
+            ) : (
+              <p>
+                Plata a fost primită. Te adaug eu în Zoom, iar linkul tău personal ajunge pe email, de obicei în
+                câteva ore și cel târziu cu o zi înainte de atelier. Verifică și folderul Spam.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="ao-body">
+        <div class="ao-prose">
+          <Content />
+        </div>
+
+        {d.needs.length > 0 && (
+          <section class="ao-block">
+            <h2>Ce să ai pregătit</h2>
+            <ul class="ao-needs">
+              {d.needs.map((n) => <li>{n}</li>)}
+            </ul>
+          </section>
+        )}
+
+        <section class="ao-block">
+          <h2>Cum decurge</h2>
+          <ol class="ao-steps">
+            <li>Îți rezervi locul și plătești cu cardul, în siguranță, prin Stripe.</li>
+            <li>Primești pe email linkul de Zoom, personal, înainte de atelier.</li>
+            <li>Te alături live, urmărești atelierul pas cu pas și poți pune întrebări pe loc.</li>
+          </ol>
+          <p class="ao-fine">
+            Locul se plătește în avans. Detalii despre anulare în
+            <a href="/termeni-si-conditii">Termeni și condiții</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  if (new URLSearchParams(location.search).get('rezervat') === '1') {
+    const box = document.getElementById('ao-reserved');
+    if (box) {
+      box.hidden = false;
+      box.scrollIntoView({ block: 'center' });
+    }
+  }
+</script>
+
+<style>
+  .ao {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+  .ao-back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .ao-grid {
+    display: grid;
+    gap: 2rem;
+  }
+  .ao-media img,
+  .ao-media-ph {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+  .ao-media img {
+    height: auto;
+  }
+  .ao-media-ph {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--tint-lavender) 0%, var(--tint-sage) 100%);
+  }
+
+  .ao-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta-deep);
+  }
+  .ao-title {
+    margin: 0.4rem 0 0.8rem;
+  }
+  .ao-lead {
+    margin: 0 0 1.4rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+  }
+
+  .ao-facts {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 1.6rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+  }
+  .ao-facts div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0.5rem;
+  }
+  .ao-facts dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-top: 0.2rem;
+  }
+  .ao-facts dd {
+    margin: 0;
+  }
+
+  .ao-buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .ao-cta {
+    font-size: 1.05rem;
+    padding: 1rem 2rem;
+  }
+  .ao-note {
+    margin: 0;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .ao-reserved {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--tint-sage);
+    border: 1px solid var(--accent-sage);
+    border-radius: var(--radius);
+  }
+  .ao-reserved p {
+    margin: 0.5rem 0 0;
+  }
+
+  .ao-body {
+    max-width: 680px;
+    margin: 3rem auto 0;
+    display: grid;
+    gap: 2.2rem;
+  }
+  .ao-block h2 {
+    font-size: 1.4rem;
+    margin: 0 0 0.8rem;
+  }
+  .ao-needs {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ao-steps {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ao-fine {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 860px) {
+    .ao-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 3rem;
+    }
+  }
+</style>
