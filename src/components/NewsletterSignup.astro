@@ -208,7 +208,7 @@ const {
 </style>
 
 <script>
-  // Trimite emailul la ruta proprie /api/subscribe, care vorbește cu MailerLite
+  // Trimite emailul la ruta proprie /api/subscribe, care scrie emailul în Google Sheet
   // server-side (cheia API stă doar în Cloudflare, nu în browser).
   document.querySelectorAll<HTMLFormElement>('form[data-newsletter]').forEach((form) => {
     form.addEventListener('submit', async (event) => {
