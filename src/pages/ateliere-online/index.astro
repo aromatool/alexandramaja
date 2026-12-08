@@ -5,6 +5,9 @@ import { getCollection } from 'astro:content';
 
 const all = (await getCollection('ateliereOnline')).filter((a) => !a.data.draft);
 
+// Niciun atelier publicat => pagina nu există (revine singură când Alexandra publică unul).
+if (all.length === 0) return Astro.redirect('/');
+
 const today = new Date();
 today.setUTCHours(0, 0, 0, 0);
 
